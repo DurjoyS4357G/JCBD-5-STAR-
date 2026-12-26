@@ -1,0 +1,3008 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#070B16" />
+    <title>JCBD 5 Star — Gaming, Creative & Social Media</title>
+    <meta name="description" content="Gaming, entertainment, YouTube thumbnail design, social media services, and shop all in one place." />
+    <meta property="og:title" content="JCBD 5 Star" />
+    <meta property="og:description" content="Gaming, entertainment, YouTube thumbnail design, social media services, and shop all in one place." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #070b16;
+        --bg-splash: #060412;
+        --bg-sidebar: #080c19;
+        --card-top: #131a30;
+        --card-bot: #0e1426;
+        --card-sel-top: #181f38;
+        --card-sel-bot: #11172b;
+        --border: #1f2947;
+        --border-subtle: rgba(255, 255, 255, 0.07);
+        --gold: #ffd026;
+        --gold-hi: #ffe24a;
+        --gold-lo: #f8bf14;
+        --text: #f8fafc;
+        --text-soft: #cbd5e1;
+        --text-muted: #94a3b8;
+        --text-dim: #64748b;
+        --danger: #fda4af;
+        --danger-bg: rgba(244, 63, 94, 0.14);
+        --danger-border: rgba(244, 63, 94, 0.35);
+        --font-sans: "Outfit", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        --font-display: "Chakra Petch", "Outfit", system-ui, sans-serif;
+      }
+
+      *, *::before, *::after {
+        box-sizing: border-box;
+      }
+
+      html, body {
+        margin: 0;
+        padding: 0;
+        min-height: 100%;
+        background-color: var(--bg);
+        color: var(--text);
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+
+      h1, h2, h3, h4, p, ul, li {
+        margin: 0;
+      }
+
+      ul {
+        padding: 0;
+        list-style: none;
+      }
+
+      button, input, textarea, select {
+        font-family: inherit;
+      }
+
+      button {
+        cursor: pointer;
+        border: none;
+        background: transparent;
+        color: inherit;
+        padding: 0;
+      }
+
+      button:disabled {
+        opacity: 0.68;
+        cursor: not-allowed;
+      }
+
+      button:focus-visible, input:focus-visible, textarea:focus-visible {
+        outline: 2px solid var(--gold);
+        outline-offset: 2px;
+      }
+
+      .font-display {
+        font-family: var(--font-display);
+      }
+
+      .tabular {
+        font-variant-numeric: tabular-nums;
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      /* Core Shared Styles */
+      .gold-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        background: linear-gradient(180deg, var(--gold-hi) 0%, var(--gold-lo) 100%);
+        color: #0a0d17;
+        font-weight: 700;
+        border-radius: 9999px;
+        box-shadow: 0 6px 24px -4px rgba(255, 208, 38, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+        transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), filter 150ms ease, box-shadow 150ms ease;
+        white-space: nowrap;
+      }
+
+      .gold-btn:hover:not(:disabled) {
+        filter: brightness(1.05);
+        box-shadow: 0 8px 28px -4px rgba(255, 208, 38, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      }
+
+      .gold-btn:active:not(:disabled) {
+        transform: scale(0.98);
+      }
+
+      .card {
+        background: linear-gradient(180deg, var(--card-top) 0%, var(--card-bot) 100%);
+        border: 1px solid var(--border);
+      }
+
+      .card-selected {
+        background: linear-gradient(180deg, var(--card-sel-top) 0%, var(--card-sel-bot) 100%);
+        border: 1.5px solid var(--gold);
+        box-shadow: 0 0 0 1px rgba(255, 208, 38, 0.16), 0 0 22px -4px rgba(255, 208, 38, 0.25);
+      }
+
+      .wordmark-jcbd {
+        background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 55%, #b8c2d4 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        filter: drop-shadow(0 4px 16px rgba(255, 255, 255, 0.12));
+      }
+
+      .wordmark-star {
+        background: linear-gradient(180deg, #ffea5a 0%, #ffd026 52%, #eb9900 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        filter: drop-shadow(0 4px 18px rgba(255, 208, 38, 0.28));
+      }
+
+      .gold-dot {
+        color: var(--gold);
+      }
+
+      /* Animations */
+      @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+
+      @keyframes sheetUp {
+        from { opacity: 0; transform: translateY(24px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      @keyframes spin {
+        to { transform: rotate(360deg); }
+      }
+
+      .anim-fade { animation: fadeIn 180ms ease-out; }
+      .anim-sheet { animation: sheetUp 210ms cubic-bezier(0.16, 1, 0.3, 1); }
+      .spinner {
+        width: 16px;
+        height: 16px;
+        border: 2.5px solid rgba(10, 13, 23, 0.25);
+        border-top-color: #0a0d17;
+        border-radius: 50%;
+        animation: spin 700ms linear infinite;
+      }
+
+      /* Splash Screen */
+      .splash-root {
+        position: relative;
+        min-height: 100dvh;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        padding: 40px 24px max(28px, env(safe-area-inset-bottom));
+        background: var(--bg-splash);
+        overflow: hidden;
+        text-align: center;
+      }
+
+      .splash-bg {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+      }
+
+      .splash-glow-1 {
+        position: absolute;
+        top: -96px;
+        right: -80px;
+        width: 420px;
+        height: 420px;
+        border-radius: 50%;
+        opacity: 0.45;
+        filter: blur(60px);
+        background: radial-gradient(circle, rgba(139, 36, 224, 0.72) 0%, rgba(76, 29, 149, 0.25) 45%, transparent 72%);
+      }
+
+      .splash-glow-2 {
+        position: absolute;
+        bottom: -112px;
+        left: -96px;
+        width: 460px;
+        height: 460px;
+        border-radius: 50%;
+        opacity: 0.45;
+        filter: blur(60px);
+        background: radial-gradient(circle, rgba(109, 40, 217, 0.7) 0%, rgba(46, 16, 101, 0.35) 50%, transparent 75%);
+      }
+
+      .splash-glow-3 {
+        position: absolute;
+        top: 28%;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 320px;
+        height: 320px;
+        border-radius: 50%;
+        opacity: 0.26;
+        filter: blur(56px);
+        background: radial-gradient(circle, rgba(255, 208, 38, 0.4) 0%, transparent 68%);
+      }
+
+      .splash-center {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        max-width: 420px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .splash-logo-wrap {
+        margin-bottom: 10px;
+        filter: drop-shadow(0 10px 28px rgba(255, 208, 38, 0.28));
+      }
+
+      .splash-title {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        line-height: 1;
+        user-select: none;
+      }
+
+      .splash-jcbd {
+        font-size: 58px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+      }
+
+      .splash-5star {
+        margin-top: 4px;
+        font-size: 35px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+      }
+
+      .splash-cats {
+        margin-top: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.95);
+      }
+
+      .splash-cats p, .splash-tags p {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+
+      .splash-tags {
+        margin-top: 30px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        font-size: 15px;
+        font-weight: 500;
+        color: #e2e8f0;
+      }
+
+      .splash-footer {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        max-width: 360px;
+        margin-top: 36px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
+      }
+
+      .splash-cta {
+        width: 100%;
+        min-height: 54px;
+        padding: 0 24px;
+        font-size: 16px;
+        justify-content: space-between;
+      }
+
+      .splash-login-row {
+        font-size: 14px;
+        color: var(--text-soft);
+      }
+
+      .splash-login-link {
+        color: var(--gold);
+        font-weight: 700;
+      }
+
+      .splash-login-link:hover {
+        text-decoration: underline;
+      }
+
+      /* App Shell */
+      .shell {
+        display: flex;
+        min-height: 100dvh;
+        width: 100%;
+        background: var(--bg);
+      }
+
+      .sidebar {
+        display: none;
+      }
+
+      .main-column {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        border-bottom: 1px solid var(--border-subtle);
+        background: rgba(7, 11, 22, 0.92);
+        backdrop-filter: blur(12px);
+      }
+
+      .topbar-inner {
+        max-width: 1152px;
+        height: 58px;
+        margin: 0 auto;
+        padding: 0 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .topbar-brand {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .topbar-title {
+        font-size: 17px;
+        font-weight: 700;
+        color: #ffffff;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .topbar-brand-title {
+        font-family: var(--font-display);
+        font-size: 19px;
+        font-weight: 700;
+        letter-spacing: 0.03em;
+        color: #ffffff;
+      }
+
+      .topbar-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .icon-circle {
+        position: relative;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 1px solid #2b2e4a;
+        background: #121629;
+        color: #f1f5f9;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: border-color 150ms ease, background 150ms ease;
+      }
+
+      .icon-circle:hover {
+        border-color: rgba(255, 208, 38, 0.6);
+      }
+
+      .icon-plain {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 150ms ease;
+      }
+
+      .icon-plain:hover {
+        background: rgba(255, 255, 255, 0.09);
+      }
+
+      .unread-dot {
+        position: absolute;
+        top: 6px;
+        right: 6px;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--gold);
+      }
+
+      .content {
+        width: 100%;
+        max-width: 1152px;
+        margin: 0 auto;
+        padding: 16px 16px 94px;
+        flex: 1;
+      }
+
+      .content.no-bottom-bar {
+        padding-bottom: 30px;
+      }
+
+      /* Bottom Tab Bar */
+      .bottom-nav {
+        position: fixed;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 40;
+        border-top: 1px solid #1d2540;
+        background: rgba(10, 14, 28, 0.95);
+        backdrop-filter: blur(12px);
+      }
+
+      .bottom-nav-inner {
+        max-width: 512px;
+        height: 64px;
+        margin: 0 auto;
+        padding-bottom: max(4px, env(safe-area-inset-bottom));
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        align-items: center;
+      }
+
+      .tab-btn {
+        min-height: 48px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        color: var(--text-muted);
+      }
+
+      .tab-icon-wrap {
+        position: relative;
+        width: 44px;
+        height: 31px;
+        border-radius: 9999px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 150ms ease, color 150ms ease;
+      }
+
+      .tab-btn.active {
+        color: var(--gold);
+      }
+
+      .tab-btn.active .tab-icon-wrap {
+        background: rgba(255, 208, 38, 0.16);
+        color: var(--gold);
+      }
+
+      .tab-label {
+        font-size: 10.5px;
+        font-weight: 500;
+        line-height: 1;
+      }
+
+      .cart-badge {
+        position: absolute;
+        top: -2px;
+        right: 3px;
+        min-width: 16px;
+        height: 16px;
+        padding: 0 4px;
+        border-radius: 9999px;
+        background: var(--gold);
+        color: #0a0d17;
+        font-size: 10px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* Home Screen */
+      .stack-20 { display: flex; flex-direction: column; gap: 20px; }
+      .stack-12 { display: flex; flex-direction: column; gap: 12px; }
+      .stack-10 { display: flex; flex-direction: column; gap: 10px; }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .hero-shortcuts {
+        display: none;
+      }
+
+      .banner {
+        position: relative;
+        overflow: hidden;
+        border-radius: 22px;
+        border: 1px solid rgba(168, 85, 247, 0.32);
+        background: #120a38;
+        padding: 20px;
+        min-height: 192px;
+        box-shadow: 0 14px 38px -14px rgba(91, 33, 182, 0.55);
+      }
+
+      .banner-svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
+
+      .banner-scrim {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: linear-gradient(90deg, rgba(11, 6, 36, 0.96) 0%, rgba(11, 6, 36, 0.72) 48%, rgba(11, 6, 36, 0) 100%);
+      }
+
+      .banner-copy {
+        position: relative;
+        z-index: 2;
+        max-width: 186px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        height: 100%;
+      }
+
+      .banner-copy.narrow {
+        max-width: 168px;
+      }
+
+      .banner-h2 {
+        font-family: var(--font-display);
+        font-size: 29px;
+        font-weight: 700;
+        text-transform: uppercase;
+        line-height: 0.98;
+        letter-spacing: 0.03em;
+        color: #ffffff;
+      }
+
+      .banner-h2.service-h2 {
+        font-size: 22px;
+        line-height: 1.06;
+      }
+
+      .banner-sub {
+        margin-top: 10px;
+        font-size: 11px;
+        line-height: 1.4;
+        color: #e2e8f0;
+      }
+
+      .banner-cta {
+        margin-top: 16px;
+        min-height: 38px;
+        width: fit-content;
+        padding: 0 18px;
+        font-size: 12.5px;
+      }
+
+      .quick-dock {
+        border-radius: 20px;
+        padding: 14px 8px;
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 4px;
+      }
+
+      .quick-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 7px;
+        padding: 4px 0;
+        border-radius: 12px;
+        transition: transform 140ms ease;
+      }
+
+      .quick-item:active {
+        transform: scale(0.95);
+      }
+
+      .quick-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #ffffff;
+        box-shadow: 0 8px 18px -6px rgba(0, 0, 0, 0.55);
+      }
+
+      .quick-label {
+        font-size: 11px;
+        font-weight: 500;
+        color: #e2e8f0;
+        white-space: nowrap;
+      }
+
+      .section-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 12px;
+      }
+
+      .section-title {
+        font-size: 17px;
+        font-weight: 700;
+        color: #ffffff;
+      }
+
+      .view-all {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--gold);
+        min-height: 36px;
+      }
+
+      .view-all:hover {
+        text-decoration: underline;
+      }
+
+      .channels-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+
+      .channel-card {
+        border-radius: 18px;
+        padding: 16px 8px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        transition: border-color 150ms ease;
+      }
+
+      .channel-card:hover {
+        border-color: rgba(255, 208, 38, 0.55);
+      }
+
+      .channel-name {
+        margin-top: 10px;
+        font-size: 13px;
+        font-weight: 700;
+        color: #ffffff;
+      }
+
+      .channel-sub {
+        margin-top: 2px;
+        font-size: 10px;
+        color: var(--text-muted);
+      }
+
+      .platform-badge {
+        flex-shrink: 0;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 6px 14px -4px rgba(0, 0, 0, 0.5);
+      }
+
+      .news-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .news-card {
+        width: 100%;
+        border-radius: 18px;
+        padding: 12px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        text-align: left;
+        transition: border-color 150ms ease;
+      }
+
+      .news-card:hover {
+        border-color: rgba(255, 208, 38, 0.55);
+      }
+
+      .news-body {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .news-title {
+        font-size: 15px;
+        font-weight: 700;
+        color: #ffffff;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .news-summary {
+        margin-top: 4px;
+        font-size: 12px;
+        line-height: 1.38;
+        color: var(--text-soft);
+      }
+
+      .news-meta {
+        margin-top: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .news-date {
+        font-size: 11px;
+        color: var(--text-muted);
+      }
+
+      .arrow-circle {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: var(--gold);
+        color: #0a0d17;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      /* Detail Pages */
+      .split-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .features-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+      }
+
+      .feature-tile {
+        border-radius: 16px;
+        padding: 14px 6px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 8px;
+      }
+
+      .feature-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid transparent;
+      }
+
+      .feature-label {
+        font-size: 10px;
+        font-weight: 500;
+        line-height: 1.25;
+        color: #e2e8f0;
+        white-space: pre-line;
+      }
+
+      .pkg-card {
+        position: relative;
+        border-radius: 18px;
+        padding: 14px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        cursor: pointer;
+        transition: border-color 150ms ease, box-shadow 150ms ease;
+      }
+
+      .pkg-crown {
+        position: absolute;
+        top: 8px;
+        right: 12px;
+        color: var(--gold);
+      }
+
+      .pkg-left {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        min-width: 0;
+      }
+
+      .pkg-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 15px;
+        background: linear-gradient(135deg, #8b5cf6 0%, #5b21b6 100%);
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        box-shadow: 0 8px 18px -6px rgba(91, 33, 182, 0.7);
+      }
+
+      .pkg-right {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+
+      .pkg-right.has-crown {
+        padding-top: 14px;
+      }
+
+      .pkg-price {
+        font-size: 22px;
+        font-weight: 700;
+        line-height: 1;
+        color: #ffffff;
+      }
+
+      .pkg-btn {
+        min-height: 34px;
+        padding: 0 16px;
+        border-radius: 9999px;
+        background: #242c47;
+        color: #f8fafc;
+        font-size: 12px;
+        font-weight: 600;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        transition: background 140ms ease;
+      }
+
+      .pkg-btn:hover {
+        background: #334066;
+      }
+
+      .check-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .check-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 13.5px;
+        color: #e2e8f0;
+      }
+
+      .check-badge {
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: var(--gold);
+        color: #0a0d17;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      /* Social Media Pillars & Rows */
+      .pillars-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+        text-align: center;
+      }
+
+      .pillar-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .pillar-circle {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid transparent;
+      }
+
+      .service-row {
+        width: 100%;
+        min-height: 68px;
+        border-radius: 16px;
+        padding: 12px 14px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        text-align: left;
+        transition: border-color 150ms ease, transform 120ms ease;
+      }
+
+      .service-row:hover {
+        border-color: rgba(255, 208, 38, 0.55);
+      }
+
+      .service-row:active {
+        transform: scale(0.99);
+      }
+
+      /* Filters */
+      .filter-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .filter-pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .filter-btn {
+        min-height: 38px;
+        padding: 0 16px;
+        border-radius: 9999px;
+        font-size: 13px;
+        font-weight: 600;
+        border: 1px solid #232e4d;
+        background: #12192e;
+        color: #e2e8f0;
+      }
+
+      .filter-btn.active {
+        background: var(--gold);
+        color: #0a0d17;
+        border-color: var(--gold);
+      }
+
+      /* Games Screen */
+      .game-list {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+
+      .canvas-wrap {
+        position: relative;
+        overflow: hidden;
+        border-radius: 16px;
+        border: 1px solid rgba(168, 85, 247, 0.32);
+        background: #08061c;
+      }
+
+      #gameCanvas {
+        display: block;
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        touch-action: none;
+      }
+
+      .canvas-overlay {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        background: rgba(6, 4, 20, 0.68);
+        backdrop-filter: blur(2px);
+        text-align: center;
+        padding: 16px;
+      }
+
+      .touch-controls {
+        margin-top: 12px;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+
+      .touch-btn {
+        min-height: 44px;
+        border-radius: 12px;
+        border: 1px solid #2a355a;
+        background: #141c33;
+        color: #ffffff;
+        font-size: 13.5px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+
+      .touch-btn:active {
+        background: #222e54;
+      }
+
+      /* Videos & Shop Grids */
+      .cards-grid-2 { display: grid; grid-template-columns: 1fr; gap: 16px; }
+      .cards-grid-3 { display: grid; grid-template-columns: 1fr; gap: 16px; }
+
+      .media-card {
+        border-radius: 20px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .video-poster {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .duration-tag {
+        position: absolute;
+        right: 10px;
+        bottom: 10px;
+        background: rgba(0, 0, 0, 0.78);
+        color: #ffffff;
+        font-size: 11px;
+        font-weight: 600;
+        padding: 2px 7px;
+        border-radius: 6px;
+      }
+
+      .play-btn-circle {
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.92);
+        color: #0a0d17;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+      }
+
+      .card-footer-actions {
+        margin-top: 12px;
+        padding-top: 12px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+
+      .stat-tile {
+        border-radius: 16px;
+        padding: 16px;
+      }
+
+      .stat-val {
+        margin-top: 4px;
+        font-size: 24px;
+        font-weight: 700;
+        color: #ffffff;
+      }
+
+      /* Modals & Sheets */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 60;
+        background: rgba(0, 0, 0, 0.76);
+        backdrop-filter: blur(4px);
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        padding: 0;
+      }
+
+      .modal-panel {
+        width: 100%;
+        max-width: 448px;
+        max-height: 90vh;
+        overflow-y: auto;
+        border-radius: 26px 26px 0 0;
+        padding: 22px;
+      }
+
+      .modal-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+
+      .close-btn {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.1);
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .close-btn:hover {
+        background: rgba(255, 255, 255, 0.18);
+      }
+
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+
+      .field-label-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .field label {
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--text-soft);
+      }
+
+      .field input, .field textarea {
+        width: 100%;
+        border-radius: 12px;
+        border: 1px solid #2a3558;
+        background: #0b1020;
+        color: #ffffff;
+        font-size: 14px;
+        padding: 11px 14px;
+      }
+
+      .field input::placeholder, .field textarea::placeholder {
+        color: var(--text-dim);
+      }
+
+      .error-box {
+        border-radius: 12px;
+        border: 1px solid var(--danger-border);
+        background: var(--danger-bg);
+        color: var(--danger);
+        font-size: 12.5px;
+        font-weight: 500;
+        padding: 9px 12px;
+      }
+
+      .toast {
+        position: fixed;
+        top: 68px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 80;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 18px;
+        border-radius: 9999px;
+        border: 1px solid rgba(255, 208, 38, 0.45);
+        background: rgba(18, 24, 45, 0.96);
+        color: #ffffff;
+        font-size: 13px;
+        font-weight: 600;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+        white-space: nowrap;
+      }
+
+      /* Responsive Desktop Layout */
+      @media (min-width: 640px) {
+        .modal-backdrop {
+          align-items: center;
+          padding: 16px;
+        }
+        .modal-panel {
+          border-radius: 24px;
+        }
+        .cards-grid-2 { grid-template-columns: repeat(2, 1fr); }
+        .cards-grid-3 { grid-template-columns: repeat(2, 1fr); }
+        .banner-h2 { font-size: 36px; }
+        .banner-h2.service-h2 { font-size: 30px; }
+        .banner-copy, .banner-copy.narrow { max-width: 245px; }
+        .banner-sub { font-size: 12.5px; }
+        .channel-name { font-size: 15px; }
+        .channel-sub { font-size: 12px; }
+      }
+
+      @media (min-width: 1024px) {
+        .sidebar {
+          position: sticky;
+          top: 0;
+          height: 100dvh;
+          width: 256px;
+          flex-shrink: 0;
+          display: flex;
+          flex-direction: column;
+          border-right: 1px solid #1a223b;
+          background: var(--bg-sidebar);
+          padding: 20px 16px;
+        }
+        .mobile-only { display: none !important; }
+        .bottom-nav { display: none !important; }
+        .content, .content.no-bottom-bar { padding: 24px 32px 44px; }
+        .topbar-inner { padding: 0 32px; }
+        .hero-grid { grid-template-columns: 8fr 4fr; align-items: stretch; }
+        .hero-shortcuts { display: flex; flex-direction: column; gap: 14px; }
+        .news-grid { grid-template-columns: repeat(3, 1fr); }
+        .split-grid { grid-template-columns: 1fr 1fr; align-items: start; }
+        .split-grid.social-split { grid-template-columns: 5fr 7fr; }
+        .game-list { grid-template-columns: 1fr; }
+        .cards-grid-3 { grid-template-columns: repeat(3, 1fr); }
+      }
+
+      .sidebar-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 4px 8px;
+        margin-bottom: 26px;
+        border-radius: 12px;
+        text-align: left;
+      }
+
+      .sidebar-brand:hover { background: rgba(255, 255, 255, 0.05); }
+
+      .sidebar-nav {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .sidebar-btn {
+        min-height: 44px;
+        padding: 0 14px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--text-soft);
+        transition: background 140ms ease, color 140ms ease;
+      }
+
+      .sidebar-btn:hover { background: rgba(255, 255, 255, 0.05); color: #ffffff; }
+      .sidebar-btn.active { background: rgba(255, 208, 38, 0.15); color: var(--gold); }
+      .sidebar-btn-left { display: flex; align-items: center; gap: 11px; }
+
+      .sidebar-divider {
+        margin-top: 24px;
+        padding-top: 18px;
+        border-top: 1px solid #1a223b;
+      }
+
+      .sidebar-section-label {
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--text-dim);
+        padding: 0 12px;
+        margin-bottom: 8px;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <div id="modal-root"></div>
+    <div id="toast-root"></div>
+
+    <script type="module">
+      // Firebase পরে লোড হয়, তাই লোড না হলেও অ্যাপ দেখা যাবে
+      let initializeApp, getApps, getApp, getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile, sendPasswordResetEmail, signOut, getDatabase, ref, onValue, set, remove;
+
+      /* ================= FIREBASE INIT ================= */
+      const firebaseConfig = {
+        apiKey: 'AIzaSyBlseEm8bwFc1WBCS5TYj6AknsWcpYrA6k',
+        authDomain: 'jcbd-5-star.firebaseapp.com',
+        databaseURL: 'https://jcbd-5-star-default-rtdb.firebaseio.com',
+        projectId: 'jcbd-5-star',
+        storageBucket: 'jcbd-5-star.firebasestorage.app',
+        messagingSenderId: '807386818327',
+        appId: '1:807386818327:web:2d37bbbc8b900fd0867952',
+        measurementId: 'G-6QBHLEGTM2',
+      };
+
+      let fbAuth = null;
+      let fbDb = null;
+      async function initFirebase() {
+        const base = 'https://www.gstatic.com/firebasejs/10.14.1/';
+        const [appMod, authMod, dbMod] = await Promise.all([
+          import(base + 'firebase-app.js'),
+          import(base + 'firebase-auth.js'),
+          import(base + 'firebase-database.js'),
+        ]);
+        ({ initializeApp, getApps, getApp } = appMod);
+        ({ getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, updateProfile, sendPasswordResetEmail, signOut } = authMod);
+        ({ getDatabase, ref, onValue, set, remove } = dbMod);
+        const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+        fbAuth = getAuth(app);
+        fbDb = getDatabase(app);
+        import('https://www.gstatic.com/firebasejs/10.14.1/firebase-analytics.js')
+          .then(async (m) => {
+            if (await m.isSupported()) m.getAnalytics(app);
+          })
+          .catch(() => {});
+        listenAuth();
+      }
+
+      /* ================= HELPERS ================= */
+      function esc(val) {
+        return String(val ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function money(n) {
+        const num = Number.isFinite(Number(n)) ? Number(n) : 0;
+        return Number.isInteger(num) ? `$${num}` : `$${num.toFixed(2)}`;
+      }
+
+      function validEmail(email) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(email || '').trim());
+      }
+
+      function mapFbError(error) {
+        const code = error && error.code ? String(error.code) : '';
+        switch (code) {
+          case 'auth/invalid-email': return 'Please enter a valid email address.';
+          case 'auth/invalid-credential':
+          case 'auth/wrong-password': return 'Incorrect email or password. Please try again.';
+          case 'auth/user-not-found': return 'No account found with this email address.';
+          case 'auth/email-already-in-use': return 'An account already exists with this email. Try logging in.';
+          case 'auth/weak-password': return 'Password must be at least 6 characters long.';
+          case 'auth/too-many-requests': return 'Too many attempts. Please wait a moment and try again.';
+          case 'auth/network-request-failed': return 'Network error. Check your internet connection and retry.';
+          case 'auth/operation-not-allowed': return 'Enable Email/Password in Firebase Authentication first.';
+          case 'PERMISSION_DENIED': return 'Database permission denied. Update Firebase Realtime Database rules.';
+          default: return error && error.message ? error.message : 'Something went wrong. Please try again.';
+        }
+      }
+
+      function ordersFromRaw(raw) {
+        if (!raw) return [];
+        const arr = Array.isArray(raw) ? raw.filter(Boolean) : Object.values(raw).filter(Boolean);
+        return arr.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+      }
+
+      /* ================= CATALOG DATA ================= */
+      const CHANNELS = [
+        { id: 'youtube', name: 'YouTube', subtitle: 'Subscribe & Watch', followers: '124K Subscribers', description: 'Gameplay highlights, thumbnail breakdowns, and creator tutorials every week.' },
+        { id: 'facebook', name: 'Facebook', subtitle: 'Follow Us', followers: '86K Followers', description: 'Live gaming streams, community polls, and exclusive studio updates.' },
+        { id: 'tiktok', name: 'TikTok', subtitle: 'Follow Us', followers: '215K Followers', description: 'Quick editing tricks, viral gaming moments, and behind-the-scenes clips.' },
+      ];
+
+      const NEWS = [
+        { id: 'news-1', title: 'New Game Added!', summary: 'Check out the latest games now on JCBD 5 Star.', date: 'Apr 26, 2025', art: 'arcade', target: 'games' },
+        { id: 'news-2', title: 'Thumbnail Design Studio', summary: 'Get high-CTR YouTube thumbnails crafted in 24 hours.', date: 'Apr 22, 2025', art: 'thumbnail', target: 'thumbnail-design' },
+        { id: 'news-3', title: 'Social Media Growth Plans', summary: 'Full YouTube, Facebook, TikTok & Instagram management.', date: 'Apr 18, 2025', art: 'social', target: 'social-media' },
+      ];
+
+      const THUMB_PACKAGES = [
+        { id: 'basic', name: 'Basic', subtitle: '1 Thumbnail Design', price: 5, delivery: '24 Hours', icon: 'image', features: ['1 Custom HD Thumbnail (1280×720)', 'Color Grading & Lighting', 'Source PNG + JPG Files'] },
+        { id: 'standard', name: 'Standard', subtitle: '3 Thumbnail Designs', price: 12, delivery: '48 Hours', popular: true, icon: 'image', features: ['3 Custom High-CTR Thumbnails', 'A/B Title Hook Variations', 'Priority 24–48h Turnaround'] },
+        { id: 'premium', name: 'Premium', subtitle: '5 Thumbnail Designs', price: 20, delivery: '72 Hours', icon: 'diamond', features: ['5 Signature Branded Thumbnails', 'Editable PSD / Source Files', 'Dedicated Art Direction'] },
+      ];
+
+      const SOCIAL_SERVICES = [
+        { id: 'yt-management', title: 'YouTube Channel Management', subtitle: 'Video Uploads, SEO, Thumbnails, Growth Strategy', price: 49, platform: 'youtube', turnaround: 'Monthly Plan', deliverables: ['Complete SEO titles, tags & descriptions', '4 high-CTR custom thumbnails monthly', 'End-screen & retention audit', 'Weekly analytics roadmap'] },
+        { id: 'fb-management', title: 'Facebook Page Management', subtitle: 'Content, Posts, Engagement, Ads Support', price: 39, platform: 'facebook', turnaround: 'Monthly Plan', deliverables: ['Scheduled branded posts & reels calendar', 'Community comment & inbox moderation', 'Ad creative setup & audience tips', 'Monthly reach reporting'] },
+        { id: 'tt-management', title: 'TikTok Management', subtitle: 'Short Videos, Trends, Growth', price: 35, platform: 'tiktok', turnaround: 'Monthly Plan', deliverables: ['Trending audio & hook research weekly', 'Vertical edits with dynamic captions', 'Optimal posting schedule & hashtags', 'Profile conversion polish'] },
+        { id: 'ig-management', title: 'Instagram Management', subtitle: 'Posts, Reels, Stories, Engagement', price: 39, platform: 'instagram', turnaround: 'Monthly Plan', deliverables: ['Cohesive grid posts & story templates', 'Reels editing for discovery', 'Engagement & hashtag routines', 'Monthly insights report'] },
+        { id: 'custom-content', title: 'Custom Content Creation', subtitle: 'Graphics, Videos, Reels, Thumbnails', price: 25, platform: 'custom', turnaround: 'Per Project', deliverables: ['Bespoke banners, flyers & promo graphics', 'Short-form edits for Shorts/Reels/TikTok', 'Consistent brand colors & type', 'Fast revisions before publishing'] },
+      ];
+
+      /* ================= YOUTUBE API ================= */
+      const YOUTUBE_API_KEY = 'AIzaSyBVcyud33pvOzDqR2381egpfbM6GV99VcE';
+      // আপনার চ্যানেলের হ্যান্ডেল দিন, যেমন '@JCBD5Star'। ফাঁকা থাকলে বাংলাদেশের জনপ্রিয় গেমিং ভিডিও দেখাবে।
+      const YOUTUBE_CHANNEL_HANDLE = '';
+
+      // API কাজ না করলে নিচের ডেমো ভিডিওগুলোই থাকবে
+      let VIDEOS = [
+        { id: 'vid-1', title: 'How We Design Viral Gaming Thumbnails', channel: 'YouTube', category: 'Tutorials', duration: '12:48', views: '48K views', date: 'Apr 24, 2025', bg: 'linear-gradient(135deg,#6d28d9,#c026d3,#f59e0b)', description: 'Step-by-step lighting, rim glow, composition, and focal contrast tricks used on JCBD 5 Star thumbnails.' },
+        { id: 'vid-2', title: 'Star Runner High Score Run — Level 9 Clear', channel: 'YouTube', category: 'Gaming', duration: '08:15', views: '92K views', date: 'Apr 20, 2025', bg: 'linear-gradient(135deg,#1d4ed8,#4f46e5,#6b21a8)', description: 'Full neon arcade gameplay run showcasing quick dodge timing and combo multipliers.' },
+        { id: 'vid-3', title: '30-Second Glow Text Hack for Reels & TikTok', channel: 'TikTok', category: 'Shorts', duration: '00:54', views: '134K views', date: 'Apr 17, 2025', bg: 'linear-gradient(135deg,#0891b2,#1d4ed8,#db2777)', description: 'Make your headlines pop on small screens in less than a minute.' },
+        { id: 'vid-4', title: 'Growing a Facebook Gaming Page in 2025', channel: 'Facebook', category: 'Tutorials', duration: '15:02', views: '29K views', date: 'Apr 12, 2025', bg: 'linear-gradient(135deg,#0369a1,#3730a3,#0f172a)', description: 'Practical posting cadence, stream setup, and community engagement habits that compound reach.' },
+        { id: 'vid-5', title: 'Top 5 Arcade Reflex Tips for Beginners', channel: 'TikTok', category: 'Shorts', duration: '00:46', views: '77K views', date: 'Apr 09, 2025', bg: 'linear-gradient(135deg,#f59e0b,#ea580c,#6d28d9)', description: 'Build sharper tracking speed and keep streaks alive under pressure.' },
+        { id: 'vid-6', title: 'Full Channel Rebrand Breakdown — Before & After', channel: 'YouTube', category: 'Gaming', duration: '10:33', views: '61K views', date: 'Apr 03, 2025', bg: 'linear-gradient(135deg,#e11d48,#6b21a8,#312e81)', description: 'Transforming a gaming creator profile with cohesive banners, thumbnails, and stream overlays.' },
+      ];
+
+      async function ytGet(path, query) {
+        const qs = new URLSearchParams({ ...query, key: YOUTUBE_API_KEY });
+        const res = await fetch(`https://www.googleapis.com/youtube/v3/${path}?${qs}`);
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error?.message || 'YouTube API error');
+        return data.items || [];
+      }
+
+      async function loadYouTubeVideos() {
+        const part = 'snippet,contentDetails,statistics';
+        let items;
+        if (YOUTUBE_CHANNEL_HANDLE) {
+          const [ch] = await ytGet('channels', { part: 'contentDetails', forHandle: YOUTUBE_CHANNEL_HANDLE });
+          if (!ch) throw new Error('Channel not found');
+          const uploads = await ytGet('playlistItems', { part: 'contentDetails', playlistId: ch.contentDetails.relatedPlaylists.uploads, maxResults: 12 });
+          if (!uploads.length) return;
+          items = await ytGet('videos', { part, id: uploads.map((u) => u.contentDetails.videoId).join(',') });
+        } else {
+          const popular = { part, chart: 'mostPopular', regionCode: 'BD', maxResults: 12 };
+          items = await ytGet('videos', { ...popular, videoCategoryId: '20' }).catch(() => []);
+          // গেমিং তালিকা না পেলে সব ধরনের জনপ্রিয় ভিডিও
+          if (!items.length) items = await ytGet('videos', popular);
+        }
+        if (!items.length) return;
+        const compact = new Intl.NumberFormat('en', { notation: 'compact' });
+        VIDEOS = items.map((i) => {
+          const t = i.contentDetails.duration || '';
+          const n = (unit) => Number(t.match(new RegExp(`(\\d+)${unit}`))?.[1] || 0);
+          const h = n('D') * 24 + n('H'), m = n('M'), sec = n('S');
+          const total = h * 3600 + m * 60 + sec;
+          const thumb = i.snippet.thumbnails.high?.url || i.snippet.thumbnails.default.url;
+          return {
+            id: i.id,
+            youtubeId: i.id,
+            title: i.snippet.title,
+            channel: i.snippet.channelTitle,
+            category: total > 0 && total <= 180 ? 'Shorts' : /tutorial|how to|টিউটোরিয়াল/i.test(i.snippet.title) ? 'Tutorials' : 'Gaming',
+            duration: (h ? `${h}:` : '') + `${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}`,
+            views: `${compact.format(Number(i.statistics.viewCount || 0))} views`,
+            date: new Date(i.snippet.publishedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+            bg: `url('${thumb}') center/cover`,
+            description: (i.snippet.description || '').slice(0, 220),
+          };
+        });
+        if (ui.screen === 'videos') render();
+      }
+
+      const PRODUCTS = [
+        { id: 'prod-1', name: '5-Star YouTube Thumbnail Pack', category: 'Templates', price: 15, rating: '4.9', description: '12 layered high-CTR gaming and tech thumbnail templates built for quick editing.', includes: '12 Editable Layouts · Glow Brushes · Font Guide', bg: 'linear-gradient(135deg,#5b21b6,#d97706)' },
+        { id: 'prod-2', name: 'Neon Stream Overlay Bundle', category: 'Overlays', price: 19, rating: '5.0', description: 'Complete webcam frame, alerts, BRB screens, and borders in royal purple and gold.', includes: 'OBS Scene Pack · 6 Alert Graphics · Banners', bg: 'linear-gradient(135deg,#1d4ed8,#7c3aed)' },
+        { id: 'prod-3', name: 'Creator Reels & Shorts Motion Kit', category: 'Packs', price: 14, rating: '4.8', description: 'Vertical caption styles and hook title cards tailored for TikTok and Reels.', includes: '20 Hook Cards · 10 Lower Thirds · Presets', bg: 'linear-gradient(135deg,#0f766e,#2563eb)' },
+        { id: 'prod-4', name: 'JCBD 5 Star Edition Hoodie', category: 'Merch', price: 38, rating: '4.9', description: 'Heavyweight midnight-navy fleece hoodie with embroidered golden crowned star crest.', includes: 'Sizes S–XXL · Soft Fleece · Gold Crest', bg: 'linear-gradient(135deg,#1e1b4b,#b45309)' },
+      ];
+
+      const DEFAULT_NOTIFS = [
+        { id: 'notif-1', title: 'New Game Added!', message: 'Play Star Runner and Star Breaker right inside JCBD 5 Star.', time: '2h ago', read: false, target: 'games' },
+        { id: 'notif-2', title: 'Standard Thumbnail Pack', message: 'Most popular: 3 custom YouTube thumbnails for just $12.', time: '1d ago', read: false, target: 'thumbnail-design' },
+        { id: 'notif-3', title: 'Social Media Growth', message: 'Book a channel review for YouTube, Facebook, TikTok, or Instagram.', time: '3d ago', read: true, target: 'social-media' },
+      ];
+
+      /* ================= SVG ARTWORK & ICONS ================= */
+      const ICONS = {
+        arrowRight: (s = 16) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>`,
+        arrowLeft: (s = 16) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>`,
+        chevLeft: (s = 24) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>`,
+        chevRight: (s = 20) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>`,
+        bell: (s = 18) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>`,
+        menu: (s = 18) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>`,
+        crown: (s = 18) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="currentColor"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7Zm3 16h14v2H5z"/></svg>`,
+        home: (s = 20, fill = false) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="${fill ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>`,
+        gamepad: (s = 20) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="10" y1="12" y2="12"/><line x1="8" x2="8" y1="10" y2="14"/><circle cx="15" cy="13" r=".7" fill="currentColor"/><circle cx="18" cy="11" r=".7" fill="currentColor"/><rect x="2" y="6" width="20" height="12" rx="4"/></svg>`,
+        play: (s = 20, fill = false) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="${fill ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>`,
+        playSquare: (s = 20) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><polygon points="10 8 16 12 10 16 10 8"/></svg>`,
+        users: (s = 20) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
+        bag: (s = 20) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>`,
+        grid: (s = 20) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>`,
+        user: (s = 20) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>`,
+        check: (s = 13) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>`,
+        x: (s = 20) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>`,
+        image: (s = 22) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4-4-6 6-2-2-6 6"/></svg>`,
+        diamond: (s = 22) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12l4 6-10 12L2 9z"/></svg>`,
+        spark: (s = 20) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/></svg>`,
+        shield: (s = 20) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>`,
+        trend: (s = 20) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg>`,
+        video: (s = 20) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m22 8-6 4 6 4V8z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg>`,
+        heart: (s = 16, fill = false) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="${fill ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>`,
+        bookmark: (s = 16, fill = false) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="${fill ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>`,
+        trophy: (s = 14) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2z"/></svg>`,
+        trash: (s = 14) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>`,
+        share: (s = 18) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>`,
+        cart: (s = 16) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>`,
+        mailCheck: (s = 28) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 13V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h8"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/><path d="m16 19 2 2 4-4"/></svg>`,
+      };
+
+      let svgIdCounter = 0;
+      function crownStarSvg(size = 112) {
+        const id = ++svgIdCounter;
+        return `
+        <svg width="${size}" height="${size}" viewBox="0 0 180 180" fill="none" aria-label="JCBD 5 Star logo" role="img">
+          <defs>
+            <linearGradient id="gl${id}" x1="40" y1="45" x2="145" y2="155" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFF27A"/><stop offset="48%" stop-color="#FFD026"/><stop offset="100%" stop-color="#E69A00"/>
+            </linearGradient>
+            <linearGradient id="gm${id}" x1="30" y1="75" x2="100" y2="150" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFE047"/><stop offset="100%" stop-color="#B86B00"/>
+            </linearGradient>
+            <linearGradient id="gd${id}" x1="95" y1="75" x2="160" y2="155" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FBBF24"/><stop offset="100%" stop-color="#9A5300"/>
+            </linearGradient>
+            <linearGradient id="cr${id}" x1="65" y1="16" x2="115" y2="54" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFF38A"/><stop offset="55%" stop-color="#FFD026"/><stop offset="100%" stop-color="#C97800"/>
+            </linearGradient>
+            <filter id="gf${id}" x="-25%" y="-25%" width="150%" height="150%">
+              <feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <circle cx="90" cy="96" r="52" fill="#FFD026" fill-opacity="0.14"/>
+          <g filter="url(#gf${id})">
+            <path d="M66 47L61 28L79 39L90 19L101 39L119 28L114 47C106 50 98 51.5 90 51.5C82 51.5 74 50 66 47Z" fill="url(#cr${id})" stroke="#6A3800" stroke-width="1.2" stroke-linejoin="round"/>
+            <circle cx="60" cy="25.5" r="3.4" fill="#FFF27A"/><circle cx="90" cy="15.5" r="3.9" fill="#FFF27A"/><circle cx="120" cy="25.5" r="3.4" fill="#FFF27A"/>
+            <path d="M70 43.5C76.5 45.8 83 46.8 90 46.8C97 46.8 103.5 45.8 110 43.5" stroke="#FFF7B3" stroke-width="1.5" stroke-linecap="round"/>
+          </g>
+          <g filter="url(#gf${id})">
+            <path d="M90 52L72 87L24 91L63 116L48 160L84 132L86 104C86 92 81 84 81 73L90 52Z" fill="url(#gl${id})"/>
+            <path d="M24 91L63 116L48 160L75 113L24 91Z" fill="url(#gm${id})" fill-opacity="0.65"/>
+            <path d="M90 52L72 87L81 73L90 52Z" fill="#FFF7B3" fill-opacity="0.9"/>
+            <path d="M90 52L108 87L156 91L117 116L132 160L96 132L95 104C95 92 101 84 101 73L90 52Z" fill="url(#gl${id})"/>
+            <path d="M156 91L117 116L132 160L105 113L156 91Z" fill="url(#gd${id})" fill-opacity="0.72"/>
+            <path d="M89.5 64C86.5 74 85 83 88.5 96C91.5 107 89.5 121 82.5 137C89.5 129 94.5 122 96.2 112C97.8 103 95.8 92 92 81C90 74.5 89.8 69 89.5 64Z" fill="#070513"/>
+            <path d="M89.5 64C92 73 94.2 81 92.8 88" stroke="#FFE670" stroke-width="1.1" stroke-linecap="round" stroke-opacity="0.7"/>
+          </g>
+        </svg>`;
+      }
+
+      function splashBeamsSvg() {
+        return `
+        <svg class="banner-svg" viewBox="0 0 430 932" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="sp1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#9333EA" stop-opacity="0"/><stop offset="50%" stop-color="#7C3AED" stop-opacity="0.65"/><stop offset="100%" stop-color="#581C87" stop-opacity="0"/></linearGradient>
+            <linearGradient id="sp2" x1="0" y1="1" x2="1" y2="0"><stop offset="0%" stop-color="#4C1D95" stop-opacity="0"/><stop offset="45%" stop-color="#9333EA" stop-opacity="0.7"/><stop offset="100%" stop-color="#C084FC" stop-opacity="0"/></linearGradient>
+            <linearGradient id="spg" x1="0" y1="1" x2="1" y2="0"><stop offset="0%" stop-color="#F59E0B" stop-opacity="0"/><stop offset="45%" stop-color="#FFD026" stop-opacity="0.85"/><stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/></linearGradient>
+          </defs>
+          <path d="M-40 245L185 20L208 20L-40 268Z" fill="url(#sp1)" opacity="0.55"/>
+          <path d="M-60 320L220 40L248 40L-60 348Z" fill="url(#sp1)" opacity="0.3"/>
+          <path d="M210 225L470 -35L470 5L228 247Z" fill="url(#sp2)" opacity="0.65"/>
+          <path d="M260 280L480 60L480 110L292 298Z" fill="url(#sp2)" opacity="0.45"/>
+          <path d="M310 190L465 35L465 44L316 193Z" fill="url(#spg)" opacity="0.7"/>
+          <path d="M-20 195L125 50L132 50L-20 202Z" fill="url(#spg)" opacity="0.55"/>
+          <path d="M-50 760L170 540L198 540L-50 788Z" fill="url(#sp2)" opacity="0.55"/>
+          <path d="M-40 825L120 665L140 665L-40 845Z" fill="url(#sp1)" opacity="0.45"/>
+          <path d="M215 860L465 610L465 660L255 870Z" fill="url(#spg)" opacity="0.62"/>
+          <path d="M285 880L470 695L470 725L315 880Z" fill="url(#sp2)" opacity="0.65"/>
+          <circle cx="52" cy="148" r="1.4" fill="#FFD026" opacity="0.65"/><circle cx="378" cy="162" r="1.6" fill="#E879F9" opacity="0.75"/>
+          <circle cx="340" cy="290" r="1.2" fill="#FFD026" opacity="0.6"/><circle cx="64" cy="402" r="1.2" fill="#A855F7" opacity="0.7"/>
+          <circle cx="48" cy="610" r="1.6" fill="#FFD026" opacity="0.6"/><circle cx="362" cy="642" r="1.3" fill="#FFD026" opacity="0.7"/>
+        </svg>`;
+      }
+
+      function controllerBannerSvg() {
+        return `
+        <svg class="banner-svg" viewBox="0 0 420 200" preserveAspectRatio="xMaxYMid slice" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="hcbg" x1="0" y1="0" x2="420" y2="200"><stop offset="0%" stop-color="#0E0A2F"/><stop offset="48%" stop-color="#26106B"/><stop offset="100%" stop-color="#3B0C7E"/></linearGradient>
+            <radialGradient id="hcb" cx="0.72" cy="0.42" r="0.45"><stop offset="0%" stop-color="#3B82F6" stop-opacity="0.92"/><stop offset="45%" stop-color="#6366F1" stop-opacity="0.4"/><stop offset="100%" stop-color="#1E1B4B" stop-opacity="0"/></radialGradient>
+            <radialGradient id="hcp" cx="0.92" cy="0.22" r="0.35"><stop offset="0%" stop-color="#D946EF" stop-opacity="0.75"/><stop offset="100%" stop-color="#3B0764" stop-opacity="0"/></radialGradient>
+            <linearGradient id="cb" x1="230" y1="40" x2="395" y2="160"><stop offset="0%" stop-color="#1E2B6B"/><stop offset="42%" stop-color="#0E153A"/><stop offset="100%" stop-color="#06081A"/></linearGradient>
+            <linearGradient id="cr" x1="240" y1="40" x2="380" y2="145"><stop offset="0%" stop-color="#60A5FA"/><stop offset="50%" stop-color="#3B82F6"/><stop offset="100%" stop-color="#A855F7"/></linearGradient>
+          </defs>
+          <rect width="420" height="200" fill="url(#hcbg)"/><rect width="420" height="200" fill="url(#hcb)"/><rect width="420" height="200" fill="url(#hcp)"/>
+          <path d="M135 190Q260 120 430 14" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="2.2"/>
+          <path d="M210 155L430 112" stroke="#D946EF" stroke-opacity="0.45" stroke-width="1.5"/>
+          <g transform="translate(232 34) rotate(-12 96 68) scale(0.95)">
+            <ellipse cx="98" cy="112" rx="76" ry="22" fill="#040614" fill-opacity="0.55"/>
+            <rect x="28" y="16" width="38" height="14" rx="6" fill="#0F173D" stroke="#60A5FA" stroke-width="1.5"/>
+            <rect x="122" y="16" width="38" height="14" rx="6" fill="#0F173D" stroke="#60A5FA" stroke-width="1.5"/>
+            <path d="M44 26C60 22 79 25 94 25C109 25 128 22 144 26C165 31 180 56 184 95C187 119 175 135 159 135C146 135 137 121 129 107C124 98 119 92 108 92H80C69 92 64 98 59 107C51 121 42 135 29 135C13 135 1 119 4 95C8 56 23 31 44 26Z" fill="url(#cb)" stroke="url(#cr)" stroke-width="2.4"/>
+            <path d="M66 31H122C130 31 134 38 131 45L124 62C122 66 118 69 113 69H75C70 69 66 66 64 62L57 45C54 38 58 31 66 31Z" fill="#090F2D" stroke="#60A5FA" stroke-opacity="0.6" stroke-width="1.5"/>
+            <path d="M94 42L87 48L78 46L87 54L94 58L101 54L110 46L101 48L94 42Z" fill="#60A5FA"/>
+            <g transform="translate(36 53)"><rect x="9" y="0" width="9" height="27" rx="2.5" fill="#18224D" stroke="#60A5FA"/><rect x="0" y="9" width="27" height="9" rx="2.5" fill="#18224D" stroke="#60A5FA"/></g>
+            <circle cx="141" cy="54" r="5" fill="#172554" stroke="#60A5FA" stroke-width="1.4"/><circle cx="152" cy="65" r="5" fill="#172554" stroke="#F472B6" stroke-width="1.4"/>
+            <circle cx="130" cy="65" r="5" fill="#172554" stroke="#A78BFA" stroke-width="1.4"/><circle cx="141" cy="76" r="5" fill="#172554" stroke="#38BDF8" stroke-width="1.4"/>
+            <circle cx="67" cy="84" r="13" fill="#0B112B" stroke="#3B82F6" stroke-width="2"/><circle cx="67" cy="84" r="7" fill="#1D2B64" stroke="#93C5FD"/>
+            <circle cx="121" cy="84" r="13" fill="#0B112B" stroke="#3B82F6" stroke-width="2"/><circle cx="121" cy="84" r="7" fill="#1D2B64" stroke="#93C5FD"/>
+            <circle cx="94" cy="80" r="4.5" fill="#60A5FA"/><circle cx="94" cy="80" r="8" fill="#3B82F6" fill-opacity="0.28"/>
+          </g>
+        </svg>`;
+      }
+
+      function monitorBannerSvg() {
+        return `
+        <svg class="banner-svg" viewBox="0 0 420 200" preserveAspectRatio="xMaxYMid slice" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="tmbg" x1="0" y1="0" x2="420" y2="200"><stop offset="0%" stop-color="#140D3A"/><stop offset="48%" stop-color="#3B1075"/><stop offset="100%" stop-color="#86198F"/></linearGradient>
+            <linearGradient id="tmfr" x1="220" y1="20" x2="395" y2="170"><stop offset="0%" stop-color="#FFD026"/><stop offset="50%" stop-color="#FB7185"/><stop offset="100%" stop-color="#60A5FA"/></linearGradient>
+            <linearGradient id="tmc" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#EF4444"/><stop offset="100%" stop-color="#F97316"/></linearGradient>
+          </defs>
+          <rect width="420" height="200" fill="url(#tmbg)"/>
+          <path d="M160 200L280 0H420V200H160Z" fill="#7C3AED" fill-opacity="0.22"/>
+          <g transform="translate(238 28) rotate(-6 88 74) scale(0.94)">
+            <path d="M74 134H106L112 154H68L74 134Z" fill="#1E1B4B" stroke="#FFD026" stroke-width="1.5"/>
+            <rect x="52" y="152" width="76" height="8" rx="4" fill="#0F172A" stroke="#FBBF24" stroke-width="1.5"/>
+            <rect x="6" y="6" width="168" height="128" rx="14" fill="#0F1330" stroke="url(#tmfr)" stroke-width="3.5"/>
+            <rect x="16" y="16" width="148" height="106" rx="8" fill="#1B214D"/>
+            <circle cx="26" cy="26" r="3" fill="#EF4444"/><circle cx="36" cy="26" r="3" fill="#FFD026"/><circle cx="46" cy="26" r="3" fill="#22C55E"/>
+            <rect x="24" y="38" width="80" height="52" rx="6" fill="url(#tmc)"/>
+            <circle cx="64" cy="64" r="14" fill="#FFFFFF"/><path d="M60 57L72 64L60 71V57Z" fill="#DC2626"/>
+            <rect x="110" y="38" width="46" height="52" rx="6" fill="#E2E8F0"/>
+            <circle cx="126" cy="52" r="5" fill="#F97316"/>
+            <path d="M113 84L126 66L136 77L143 70L153 84V90H113V84Z" fill="#1D4ED8"/>
+            <rect x="24" y="98" width="90" height="8" rx="4" fill="#38BDF8"/><rect x="120" y="98" width="36" height="8" rx="4" fill="#FFD026"/>
+            <rect x="24" y="110" width="54" height="6" rx="3" fill="#A855F7"/><rect x="84" y="110" width="72" height="6" rx="3" fill="#EC4899"/>
+            <circle cx="164" cy="14" r="11" fill="#FFD026"/>
+            <path d="M159 19L166 12M163 11L168 16" stroke="#0F172A" stroke-width="2" stroke-linecap="round"/>
+          </g>
+        </svg>`;
+      }
+
+      function socialBannerSvg() {
+        return `
+        <svg class="banner-svg" viewBox="0 0 420 200" preserveAspectRatio="xMaxYMid slice" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="smbg" x1="0" y1="0" x2="420" y2="200"><stop offset="0%" stop-color="#120E36"/><stop offset="50%" stop-color="#3B1278"/><stop offset="100%" stop-color="#6D28D9"/></linearGradient>
+            <linearGradient id="igtile" x1="0" y1="1" x2="1" y2="0"><stop offset="0%" stop-color="#FACC15"/><stop offset="40%" stop-color="#EC4899"/><stop offset="100%" stop-color="#7E22CE"/></linearGradient>
+          </defs>
+          <rect width="420" height="200" fill="url(#smbg)"/>
+          <path d="M180 200L340 0H420V140L320 200H180Z" fill="#9333EA" fill-opacity="0.28"/>
+          <g transform="translate(290 18) rotate(13 48 84) scale(0.94)">
+            <rect x="4" y="6" width="90" height="162" rx="18" fill="#0B1120" stroke="#A78BFA" stroke-width="2.5"/>
+            <rect x="11" y="14" width="76" height="146" rx="12" fill="#172042"/>
+            <rect x="34" y="19" width="30" height="6" rx="3" fill="#0B1120"/>
+            <rect x="20" y="96" width="10" height="32" rx="3" fill="#3B82F6"/><rect x="36" y="84" width="10" height="44" rx="3" fill="#8B5CF6"/>
+            <rect x="52" y="68" width="10" height="60" rx="3" fill="#EC4899"/><rect x="68" y="50" width="10" height="78" rx="3" fill="#FFD026"/>
+          </g>
+          <path d="M210 185L255 152L278 162L332 104L352 112L388 52" stroke="#FFD026" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M372 52L390 48L392 67" stroke="#FFD026" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <g transform="translate(254 32) rotate(-14 26 20) scale(0.92)"><rect width="54" height="38" rx="10" fill="#FF0000" stroke="#FFFFFF" stroke-opacity="0.3"/><path d="M22 11L36 19L22 27V11Z" fill="#FFFFFF"/></g>
+          <g transform="translate(324 22) rotate(12 24 24)"><rect width="48" height="48" rx="12" fill="#1877F2" stroke="#FFFFFF" stroke-opacity="0.3"/><path d="M29 14H34V19H30C28.8 19 28 19.8 28 21V24H34L33 30H28V42H22V30H18V24H22V20C22 16.5 24.7 14 29 14Z" fill="#FFFFFF"/></g>
+          <g transform="translate(268 98) rotate(-8 24 24) scale(0.92)"><rect width="46" height="46" rx="12" fill="#090D16" stroke="#38BDF8" stroke-opacity="0.6" stroke-width="1.5"/><path d="M27 11C28.2 15 30.8 17.5 34.5 18V22.5C31.8 22.3 29.4 21.3 27 19.5V29C27 33.8 23.2 37.5 18.5 37.5C13.8 37.5 10 33.8 10 29C10 24.5 13.4 20.8 18 20.5V25C15.9 25.3 14.4 27 14.4 29C14.4 31.3 16.2 33 18.5 33C20.8 33 22.6 31.3 22.6 29V11H27Z" fill="#00F2EA" transform="translate(-1.5 -.8)"/><path d="M27 11C28.2 15 30.8 17.5 34.5 18V22.5C31.8 22.3 29.4 21.3 27 19.5V29C27 33.8 23.2 37.5 18.5 37.5C13.8 37.5 10 33.8 10 29C10 24.5 13.4 20.8 18 20.5V25C15.9 25.3 14.4 27 14.4 29C14.4 31.3 16.2 33 18.5 33C20.8 33 22.6 31.3 22.6 29V11H27Z" fill="#FF0050" transform="translate(1.2 .8)"/><path d="M27 11C28.2 15 30.8 17.5 34.5 18V22.5C31.8 22.3 29.4 21.3 27 19.5V29C27 33.8 23.2 37.5 18.5 37.5C13.8 37.5 10 33.8 10 29C10 24.5 13.4 20.8 18 20.5V25C15.9 25.3 14.4 27 14.4 29C14.4 31.3 16.2 33 18.5 33C20.8 33 22.6 31.3 22.6 29V11H27Z" fill="#FFFFFF"/></g>
+          <g transform="translate(332 118) rotate(11 24 24)"><rect width="46" height="46" rx="13" fill="url(#igtile)" stroke="#FFFFFF" stroke-opacity="0.3"/><rect x="9" y="9" width="28" height="28" rx="8" stroke="#FFFFFF" stroke-width="2.8"/><circle cx="23" cy="23" r="6.5" stroke="#FFFFFF" stroke-width="2.8"/><circle cx="31.5" cy="14.5" r="2" fill="#FFFFFF"/></g>
+        </svg>`;
+      }
+
+      function platformBadge(platform, size = 44) {
+        const inner = size * 0.58;
+        if (platform === 'youtube') {
+          return `<div class="platform-badge" style="width:${size}px;height:${size}px;background:#FF0000;"><svg width="${inner}" height="${inner}" viewBox="0 0 24 24"><path d="M8 6.5L18.5 12L8 17.5V6.5Z" fill="#fff"/></svg></div>`;
+        }
+        if (platform === 'facebook') {
+          return `<div class="platform-badge" style="width:${size}px;height:${size}px;background:#1877F2;"><svg width="${inner}" height="${inner}" viewBox="0 0 24 24"><path d="M15.2 4H18V7.6H15.8C14.7 7.6 14.3 8.1 14.3 9.1V11.2H17.9L17.3 14.9H14.3V21H10.5V14.9H8V11.2H10.5V8.3C10.5 5.6 12.1 4 15.2 4Z" fill="#fff"/></svg></div>`;
+        }
+        if (platform === 'tiktok') {
+          return `<div class="platform-badge" style="width:${size}px;height:${size}px;background:#05080F;border:1px solid #334155;"><svg width="${size * 0.62}" height="${size * 0.62}" viewBox="0 0 32 32"><path d="M21 5C22 8.2 24.3 10.3 27.5 10.8V14.8C25 14.6 22.8 13.7 21 12.2V20.5C21 24.6 17.6 28 13.5 28C9.4 28 6 24.6 6 20.5C6 16.5 9.1 13.2 13.2 13V17.1C11.4 17.3 10 18.8 10 20.5C10 22.4 11.6 24 13.5 24C15.4 24 17 22.4 17 20.5V5H21Z" fill="#00F2EA" transform="translate(-1.2 -.8)"/><path d="M21 5C22 8.2 24.3 10.3 27.5 10.8V14.8C25 14.6 22.8 13.7 21 12.2V20.5C21 24.6 17.6 28 13.5 28C9.4 28 6 24.6 6 20.5C6 16.5 9.1 13.2 13.2 13V17.1C11.4 17.3 10 18.8 10 20.5C10 22.4 11.6 24 13.5 24C15.4 24 17 22.4 17 20.5V5H21Z" fill="#FF0050" transform="translate(1.2 .8)"/><path d="M21 5C22 8.2 24.3 10.3 27.5 10.8V14.8C25 14.6 22.8 13.7 21 12.2V20.5C21 24.6 17.6 28 13.5 28C9.4 28 6 24.6 6 20.5C6 16.5 9.1 13.2 13.2 13V17.1C11.4 17.3 10 18.8 10 20.5C10 22.4 11.6 24 13.5 24C15.4 24 17 22.4 17 20.5V5H21Z" fill="#fff"/></svg></div>`;
+        }
+        if (platform === 'instagram') {
+          return `<div class="platform-badge" style="width:${size}px;height:${size}px;background:radial-gradient(circle at 28% 105%,#FACC15 0%,#F97316 30%,#E11D48 62%,#7E22CE 100%);"><svg width="${inner}" height="${inner}" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="4.5" stroke="#fff" stroke-width="2.1"/><circle cx="12" cy="12" r="3.8" stroke="#fff" stroke-width="2.1"/><circle cx="17" cy="7" r="1.1" fill="#fff"/></svg></div>`;
+        }
+        return `<div class="platform-badge" style="width:${size}px;height:${size}px;background:linear-gradient(135deg,#8B5CF6,#5B21B6);color:#fff;">${ICONS.image(size * 0.54)}</div>`;
+      }
+
+      function newsThumbSvg(type) {
+        if (type === 'arcade') {
+          return `<svg viewBox="0 0 96 96" width="76" height="76" style="flex-shrink:0;border-radius:12px;border:1px solid rgba(129,140,248,.32)"><defs><linearGradient id="na" x1="0" y1="0" x2="96" y2="96"><stop offset="0%" stop-color="#1E3A8A"/><stop offset="50%" stop-color="#7C3AED"/><stop offset="100%" stop-color="#F97316"/></linearGradient></defs><rect width="96" height="96" fill="url(#na)"/><circle cx="48" cy="40" r="24" fill="#38BDF8" fill-opacity="0.35"/><path d="M48 16L58 34L76 42L58 50L54 68L48 56L42 68L38 50L20 42L38 34L48 16Z" fill="#FFD026"/><path d="M48 24L54 38L66 42L54 46L48 56L42 46L30 42L42 38L48 24Z" fill="#fff"/><rect x="14" y="68" width="68" height="16" rx="4" fill="#0B1120" fill-opacity="0.78"/><text x="48" y="79.5" text-anchor="middle" fill="#FFD026" font-size="10" font-weight="800" font-family="Chakra Petch,sans-serif">5 STAR</text></svg>`;
+        }
+        if (type === 'thumbnail') {
+          return `<svg viewBox="0 0 96 96" width="76" height="76" style="flex-shrink:0;border-radius:12px;border:1px solid rgba(192,132,252,.32)"><defs><linearGradient id="nt" x1="0" y1="0" x2="96" y2="96"><stop offset="0%" stop-color="#3B0764"/><stop offset="55%" stop-color="#BE185D"/><stop offset="100%" stop-color="#F59E0B"/></linearGradient></defs><rect width="96" height="96" fill="url(#nt)"/><rect x="14" y="20" width="68" height="46" rx="8" fill="#0F172A" stroke="#FFD026" stroke-width="2.5"/><circle cx="48" cy="43" r="13" fill="#FF0000"/><path d="M44 37L55 43L44 49V37Z" fill="#fff"/><rect x="18" y="73" width="60" height="7" rx="3.5" fill="#FFD026"/></svg>`;
+        }
+        return `<svg viewBox="0 0 96 96" width="76" height="76" style="flex-shrink:0;border-radius:12px;border:1px solid rgba(45,212,191,.32)"><defs><linearGradient id="ns" x1="0" y1="0" x2="96" y2="96"><stop offset="0%" stop-color="#0F766E"/><stop offset="55%" stop-color="#2563EB"/><stop offset="100%" stop-color="#7C3AED"/></linearGradient></defs><rect width="96" height="96" fill="url(#ns)"/><rect x="20" y="52" width="12" height="24" rx="3" fill="#38BDF8"/><rect x="40" y="40" width="12" height="36" rx="3" fill="#E879F9"/><rect x="60" y="24" width="12" height="52" rx="3" fill="#FFD026"/><path d="M18 46L38 30L52 36L74 16" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+      }
+
+      /* ================= STATE ================= */
+      const STORAGE_KEY = 'jcbd_5star_html_state_v1';
+      const ALLOWED_SCREENS = ['splash', 'home', 'thumbnail-design', 'social-media', 'games', 'videos', 'shop', 'profile'];
+
+      function loadLocal() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+          return {
+            user: null,
+            orders: Array.isArray(parsed.orders) ? parsed.orders : [],
+            cart: Array.isArray(parsed.cart) ? parsed.cart : [],
+            likedVideoIds: Array.isArray(parsed.likedVideoIds) ? parsed.likedVideoIds : ['vid-1'],
+            savedVideoIds: Array.isArray(parsed.savedVideoIds) ? parsed.savedVideoIds : ['vid-2'],
+            notifications: Array.isArray(parsed.notifications) && parsed.notifications.length ? parsed.notifications : DEFAULT_NOTIFS.map((n) => ({ ...n })),
+            highScores: {
+              starRunner: Number(parsed.highScores?.starRunner) || 0,
+              starBreaker: Number(parsed.highScores?.starBreaker) || 0,
+            },
+          };
+        } catch {
+          return {
+            user: null, orders: [], cart: [], likedVideoIds: ['vid-1'], savedVideoIds: ['vid-2'],
+            notifications: DEFAULT_NOTIFS.map((n) => ({ ...n })), highScores: { starRunner: 0, starBreaker: 0 },
+          };
+        }
+      }
+
+      const persisted = loadLocal();
+      const params = new URLSearchParams(window.location.search);
+      const paramScreen = params.get('screen');
+      const initialScreen = ALLOWED_SCREENS.includes(paramScreen)
+        ? paramScreen
+        : params.get('autostart') === '1'
+          ? 'home'
+          : 'splash';
+
+      const ui = {
+        screen: initialScreen,
+        history: ['home'],
+        selectedPkg: 'standard',
+        videoFilter: 'All',
+        shopFilter: 'All',
+        syncStatus: 'local',
+        modal: null, // { type: 'auth'|'order'|'notifs'|'menu'|'channel'|'cart'|'video', ... }
+        toast: null,
+        activeGame: 'starRunner',
+        playing: false,
+        gameOver: false,
+        score: 0,
+        lives: 3,
+      };
+
+      let gameRaf = 0;
+      let inputLeft = false;
+      let inputRight = false;
+      let pointerX = null;
+      let dbUnsub = null;
+      let toastTimer = null;
+      let scoreDebounce = null;
+
+      function saveLocal() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            orders: persisted.orders,
+            cart: persisted.cart,
+            likedVideoIds: persisted.likedVideoIds,
+            savedVideoIds: persisted.savedVideoIds,
+            notifications: persisted.notifications,
+            highScores: persisted.highScores,
+          }));
+        } catch {}
+      }
+
+      function syncSection(section, value) {
+        saveLocal();
+        if (fbDb && persisted.user?.id) {
+          set(ref(fbDb, `users/${persisted.user.id}/${section}`), value).catch(() => {
+            ui.syncStatus = 'error';
+          });
+        }
+      }
+
+      function showToast(msg) {
+        ui.toast = msg;
+        renderToast();
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          ui.toast = null;
+          renderToast();
+        }, 2800);
+      }
+
+      function cartCount() {
+        return persisted.cart.reduce((s, i) => s + (i.quantity || 0), 0);
+      }
+
+      function cartSubtotal() {
+        return persisted.cart.reduce((s, i) => s + i.price * (i.quantity || 0), 0);
+      }
+
+      function navigate(next) {
+        if (!ALLOWED_SCREENS.includes(next)) return;
+        stopGameLoop();
+        if (ui.screen !== next) ui.history.push(ui.screen);
+        ui.screen = next;
+        window.scrollTo({ top: 0 });
+        render();
+      }
+
+      function goBack() {
+        stopGameLoop();
+        const prev = ui.history.pop() || 'home';
+        ui.screen = prev === 'splash' ? 'home' : prev;
+        window.scrollTo({ top: 0 });
+        render();
+      }
+
+      /* ================= FIREBASE AUTH LISTENER ================= */
+      function listenAuth() {
+        onAuthStateChanged(fbAuth, (fbUser) => {
+          if (dbUnsub) { dbUnsub(); dbUnsub = null; }
+          if (!fbUser) {
+            persisted.user = null;
+            ui.syncStatus = 'local';
+            render();
+            return;
+          }
+          const email = fbUser.email || '';
+          const fallbackName = email ? email.split('@')[0].replace(/[._-]/g, ' ') : 'Creator';
+          const rawName = (fbUser.displayName || fallbackName).trim();
+          persisted.user = {
+            id: fbUser.uid,
+            name: rawName ? rawName[0].toUpperCase() + rawName.slice(1) : 'Creator',
+            email,
+          };
+          ui.syncStatus = 'syncing';
+          render();
+
+          dbUnsub = onValue(
+            ref(fbDb, `users/${fbUser.uid}`),
+            (snap) => {
+              ui.syncStatus = 'synced';
+              if (snap.exists()) {
+                const remote = snap.val();
+                if (remote.profile) persisted.user = { ...persisted.user, ...remote.profile, id: fbUser.uid };
+                if (remote.orders !== undefined) persisted.orders = ordersFromRaw(remote.orders);
+                if (Array.isArray(remote.cart)) persisted.cart = remote.cart;
+                if (Array.isArray(remote.likedVideoIds)) persisted.likedVideoIds = remote.likedVideoIds;
+                if (Array.isArray(remote.savedVideoIds)) persisted.savedVideoIds = remote.savedVideoIds;
+                if (Array.isArray(remote.notifications) && remote.notifications.length) persisted.notifications = remote.notifications;
+                if (remote.highScores) {
+                  persisted.highScores.starRunner = Math.max(persisted.highScores.starRunner, Number(remote.highScores.starRunner) || 0);
+                  persisted.highScores.starBreaker = Math.max(persisted.highScores.starBreaker, Number(remote.highScores.starBreaker) || 0);
+                }
+                saveLocal();
+              }
+              if (!ui.playing) render();
+            },
+            () => {
+              ui.syncStatus = 'error';
+              if (!ui.playing) render();
+            }
+          );
+        });
+      }
+
+      /* ================= HTML5 CANVAS GAMES ================= */
+      function stopGameLoop() {
+        if (gameRaf) { cancelAnimationFrame(gameRaf); gameRaf = 0; }
+        ui.playing = false;
+      }
+
+      function initGameCanvas() {
+        const canvas = document.getElementById('gameCanvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        const W = 400, H = 300;
+        canvas.width = W; canvas.height = H;
+
+        const stars = Array.from({ length: 28 }, () => ({ x: Math.random() * W, y: Math.random() * H, sp: 0.7 + Math.random() * 1.4, r: 0.8 + Math.random() * 1.3 }));
+        let shipX = W / 2;
+        const items = [];
+        let tick = 0;
+        let paddleX = W / 2 - 42;
+        let ballX = W / 2, ballY = H - 56, ballVX = 2.8, ballVY = -2.9;
+        const bricks = [];
+        const colors = ['#FFD026', '#A855F7', '#3B82F6', '#EC4899'];
+        for (let r = 0; r < 4; r++) {
+          for (let c = 0; c < 7; c++) {
+            bricks.push({ x: 20 + c * 52, y: 34 + r * 22, w: 44, h: 14, alive: true, color: colors[r % colors.length] });
+          }
+        }
+
+        function drawBg() {
+          const g = ctx.createLinearGradient(0, 0, 0, H);
+          g.addColorStop(0, '#08061C'); g.addColorStop(1, '#160E3E');
+          ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+          for (const s of stars) {
+            if (ui.playing) { s.y += s.sp; if (s.y > H) { s.y = -4; s.x = Math.random() * W; } }
+            ctx.fillStyle = 'rgba(255,255,255,0.45)';
+            ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+
+        function bumpScore(pts) {
+          ui.score += pts;
+          const k = ui.activeGame;
+          if (ui.score > persisted.highScores[k]) {
+            persisted.highScores[k] = ui.score;
+            saveLocal();
+            if (fbDb && persisted.user?.id) {
+              if (scoreDebounce) clearTimeout(scoreDebounce);
+              scoreDebounce = setTimeout(() => {
+                set(ref(fbDb, `users/${persisted.user.id}/highScores`), persisted.highScores).catch(() => {});
+              }, 1200);
+            }
+          }
+          const scoreEl = document.getElementById('hud-score');
+          const bestEl = document.getElementById('hud-best');
+          if (scoreEl) scoreEl.textContent = String(ui.score);
+          if (bestEl) bestEl.textContent = String(persisted.highScores[k]);
+        }
+
+        function loseLife() {
+          ui.lives -= 1;
+          const livesEl = document.getElementById('hud-lives');
+          if (livesEl) livesEl.textContent = String(ui.lives);
+          if (ui.lives <= 0) {
+            ui.playing = false;
+            ui.gameOver = true;
+            render();
+            return true;
+          }
+          return false;
+        }
+
+        function drawFrame() {
+          drawBg();
+          if (ui.activeGame === 'starRunner') {
+            if (ui.playing) {
+              if (pointerX !== null) shipX += (pointerX - shipX) * 0.25;
+              else { if (inputLeft) shipX -= 5.2; if (inputRight) shipX += 5.2; }
+              shipX = Math.max(20, Math.min(W - 20, shipX));
+              tick++;
+              if (tick % 32 === 0) {
+                const isStar = Math.random() < 0.56;
+                items.push({ x: 24 + Math.random() * (W - 48), y: -16, vy: 2.3 + Math.min(2.6, ui.score / 150) + Math.random() * 0.9, kind: isStar ? 'star' : 'meteor', r: isStar ? 10 : 12 });
+              }
+              for (let i = items.length - 1; i >= 0; i--) {
+                const it = items[i]; it.y += it.vy;
+                if (Math.hypot(it.x - shipX, it.y - (H - 34)) < it.r + 14) {
+                  items.splice(i, 1);
+                  if (it.kind === 'star') bumpScore(10);
+                  else if (loseLife()) return;
+                  continue;
+                }
+                if (it.y > H + 20) { items.splice(i, 1); continue; }
+                if (it.kind === 'star') {
+                  ctx.fillStyle = '#FFD026'; ctx.beginPath(); ctx.arc(it.x, it.y, it.r * 0.72, 0, Math.PI * 2); ctx.fill();
+                  ctx.strokeStyle = '#FFF59D'; ctx.lineWidth = 2; ctx.stroke();
+                } else {
+                  ctx.fillStyle = '#E11D48'; ctx.beginPath(); ctx.arc(it.x, it.y, it.r, 0, Math.PI * 2); ctx.fill();
+                  ctx.fillStyle = '#FB7185'; ctx.beginPath(); ctx.arc(it.x - 3, it.y - 3, 3.5, 0, Math.PI * 2); ctx.fill();
+                }
+              }
+            }
+            ctx.fillStyle = '#FFD026'; ctx.beginPath();
+            ctx.moveTo(shipX, H - 52); ctx.lineTo(shipX - 16, H - 18); ctx.lineTo(shipX, H - 26); ctx.lineTo(shipX + 16, H - 18); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#38BDF8'; ctx.beginPath(); ctx.arc(shipX, H - 35, 4, 0, Math.PI * 2); ctx.fill();
+          } else {
+            if (ui.playing) {
+              if (pointerX !== null) paddleX = pointerX - 42;
+              else { if (inputLeft) paddleX -= 5.8; if (inputRight) paddleX += 5.8; }
+              paddleX = Math.max(8, Math.min(W - 92, paddleX));
+              ballX += ballVX; ballY += ballVY;
+              if (ballX < 8 || ballX > W - 8) ballVX *= -1;
+              if (ballY < 8) ballVY *= -1;
+              if (ballY >= H - 32 && ballY <= H - 18 && ballX >= paddleX && ballX <= paddleX + 84 && ballVY > 0) {
+                ballVX = ((ballX - (paddleX + 42)) / 42) * 4.2; ballVY = -Math.abs(ballVY);
+              }
+              if (ballY > H + 10) {
+                if (loseLife()) return;
+                ballX = paddleX + 42; ballY = H - 56; ballVX = 2.6 * (Math.random() > 0.5 ? 1 : -1); ballVY = -2.9;
+              }
+            }
+            let left = 0;
+            for (const b of bricks) {
+              if (!b.alive) continue;
+              left++;
+              if (ui.playing && ballX + 6 > b.x && ballX - 6 < b.x + b.w && ballY + 6 > b.y && ballY - 6 < b.y + b.h) {
+                b.alive = false; ballVY *= -1; bumpScore(15); left--; continue;
+              }
+              ctx.fillStyle = b.color; ctx.beginPath(); ctx.roundRect(b.x, b.y, b.w, b.h, 4); ctx.fill();
+            }
+            if (left === 0) { bricks.forEach((b) => (b.alive = true)); ballVY = -Math.min(4.2, Math.abs(ballVY) + 0.4); }
+            ctx.fillStyle = '#FFD026'; ctx.beginPath(); ctx.roundRect(paddleX, H - 26, 84, 11, 5); ctx.fill();
+            ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(ballX, ballY, 6, 0, Math.PI * 2); ctx.fill();
+          }
+          if (ui.playing) gameRaf = requestAnimationFrame(drawFrame);
+        }
+
+        drawFrame();
+        canvas.onpointerdown = (e) => {
+          const r = canvas.getBoundingClientRect();
+          pointerX = ((e.clientX - r.left) / r.width) * W;
+        };
+        canvas.onpointermove = (e) => {
+          if (e.buttons > 0 || e.pointerType === 'touch') {
+            const r = canvas.getBoundingClientRect();
+            pointerX = ((e.clientX - r.left) / r.width) * W;
+          }
+        };
+        canvas.onpointerup = () => { pointerX = null; };
+        canvas.onpointerleave = () => { pointerX = null; };
+      }
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') inputLeft = true;
+        if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') inputRight = true;
+      });
+      window.addEventListener('keyup', (e) => {
+        if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') inputLeft = false;
+        if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') inputRight = false;
+      });
+
+      /* ================= VIEW RENDERERS ================= */
+      const SCREEN_TITLES = {
+        home: 'JCBD 5 Star', 'thumbnail-design': 'Thumbnail Design', 'social-media': 'Social Media Services',
+        games: 'Games', videos: 'Videos', shop: 'Shop', profile: 'Profile',
+      };
+
+      function renderSplash() {
+        return `
+        <main class="splash-root">
+          <div class="splash-bg">
+            <div class="splash-glow-1"></div><div class="splash-glow-2"></div><div class="splash-glow-3"></div>
+            ${splashBeamsSvg()}
+          </div>
+          <div style="height:18px"></div>
+          <div class="splash-center anim-fade">
+            <div class="splash-logo-wrap">${crownStarSvg(172)}</div>
+            <h1 class="splash-title font-display">
+              <span class="splash-jcbd wordmark-jcbd">JCBD</span>
+              <span class="splash-5star wordmark-star">5 STAR</span>
+            </h1>
+            <div class="splash-cats">
+              <p><span>Gaming</span><span class="gold-dot">•</span><span>Entertainment</span><span class="gold-dot">•</span><span>Creative</span></p>
+              <p><span>Social Media</span><span class="gold-dot">•</span><span>Shop</span><span class="gold-dot">•</span><span>More</span></p>
+            </div>
+            <div class="splash-tags">
+              <p><span>Play</span><span class="gold-dot">•</span><span>Watch</span><span class="gold-dot">•</span><span>Create</span><span class="gold-dot">•</span><span>Shop</span></p>
+              <p style="color:#cbd5e1">All in One Place</p>
+            </div>
+          </div>
+          <div class="splash-footer">
+            <button type="button" class="gold-btn splash-cta" data-nav="home">
+              <span style="opacity:.55">${ICONS.arrowRight(16)}</span>
+              <span style="display:inline-flex;align-items:center;gap:8px;">Get Started ${ICONS.arrowRight(16)}</span>
+              <span style="width:16px"></span>
+            </button>
+            <p class="splash-login-row">Already have an account? <button type="button" class="splash-login-link" data-open-auth="login">Log In</button></p>
+          </div>
+        </main>`;
+      }
+
+      function renderHome() {
+        const quickCats = [
+          { id: 'games', label: 'Games', icon: ICONS.gamepad(22), bg: 'linear-gradient(135deg,#6D28D9,#3B0764)', border: 'rgba(192,132,252,.32)' },
+          { id: 'videos', label: 'Videos', icon: ICONS.play(20), bg: 'linear-gradient(135deg,#BE123C,#4C0519)', border: 'rgba(251,113,133,.32)' },
+          { id: 'social-media', label: 'Social Media', icon: ICONS.users(21), bg: 'linear-gradient(135deg,#0F766E,#042F2E)', border: 'rgba(45,212,191,.32)' },
+          { id: 'shop', label: 'Shop', icon: ICONS.bag(20), bg: 'linear-gradient(135deg,#CA8A04,#422006)', border: 'rgba(252,211,77,.35)' },
+          { id: 'more', label: 'More', icon: ICONS.grid(20), bg: 'linear-gradient(135deg,#4338CA,#1E1B4B)', border: 'rgba(129,140,248,.32)' },
+        ];
+        return `
+        <div class="stack-20">
+          <div class="hero-grid">
+            <section class="banner" aria-label="Featured Gaming Promotion">
+              ${controllerBannerSvg()}
+              <div class="banner-scrim"></div>
+              <div class="banner-copy">
+                <div>
+                  <h2 class="banner-h2">Play<br/>Game<br/>Enjoy</h2>
+                  <p class="banner-sub">Big Games <span class="gold-dot">•</span> Big Fun <span class="gold-dot">•</span> 5 Star</p>
+                </div>
+                <button type="button" class="gold-btn banner-cta" data-nav="games">Start Playing ${ICONS.arrowRight(14)}</button>
+              </div>
+            </section>
+            <div class="hero-shortcuts">
+              <button type="button" class="card news-card" style="flex:1;justify-content:space-between;" data-nav="thumbnail-design">
+                <div style="display:flex;align-items:center;gap:14px;">
+                  ${newsThumbSvg('thumbnail')}
+                  <div><p style="font-size:11px;font-weight:600;color:var(--gold)">Design Studio</p><p style="font-size:16px;font-weight:700;color:#fff;margin-top:2px;">Thumbnail Design</p><p style="font-size:12px;color:var(--text-muted)">Packages from $5</p></div>
+                </div>
+                <span class="arrow-circle">${ICONS.arrowRight(15)}</span>
+              </button>
+              <button type="button" class="card news-card" style="flex:1;justify-content:space-between;" data-nav="social-media">
+                <div style="display:flex;align-items:center;gap:14px;">
+                  ${newsThumbSvg('social')}
+                  <div><p style="font-size:11px;font-weight:600;color:#5eead4">Growth Agency</p><p style="font-size:16px;font-weight:700;color:#fff;margin-top:2px;">Social Media</p><p style="font-size:12px;color:var(--text-muted)">YouTube, FB, TikTok &amp; IG</p></div>
+                </div>
+                <span class="arrow-circle">${ICONS.arrowRight(15)}</span>
+              </button>
+            </div>
+          </div>
+
+          <section class="card quick-dock" aria-label="Quick Categories">
+            ${quickCats.map((c) => `
+              <button type="button" class="quick-item" ${c.id === 'more' ? 'data-open-menu="1"' : `data-nav="${c.id}"`}>
+                <span class="quick-icon" style="background:${c.bg};border:1px solid ${c.border}">${c.icon}</span>
+                <span class="quick-label">${c.label}</span>
+              </button>`).join('')}
+          </section>
+
+          <section>
+            <div class="section-head">
+              <h3 class="section-title">Our Channels</h3>
+              <button type="button" class="view-all" data-nav="social-media">View All ${ICONS.arrowRight(14)}</button>
+            </div>
+            <div class="channels-grid">
+              ${CHANNELS.map((ch) => `
+                <button type="button" class="card channel-card" data-open-channel="${ch.id}">
+                  ${platformBadge(ch.id, 46)}
+                  <span class="channel-name">${esc(ch.name)}</span>
+                  <span class="channel-sub">${esc(ch.subtitle)}</span>
+                </button>`).join('')}
+            </div>
+          </section>
+
+          <section>
+            <div class="section-head">
+              <h3 class="section-title">Latest News &amp; Updates</h3>
+              <button type="button" class="view-all" data-nav="videos">View All ${ICONS.arrowRight(14)}</button>
+            </div>
+            <div class="news-grid">
+              ${NEWS.map((n) => `
+                <button type="button" class="card news-card" data-nav="${n.target}">
+                  ${newsThumbSvg(n.art)}
+                  <div class="news-body">
+                    <h4 class="news-title">${esc(n.title)}</h4>
+                    <p class="news-summary">${esc(n.summary)}</p>
+                    <div class="news-meta">
+                      <span class="news-date tabular">${esc(n.date)}</span>
+                      <span class="arrow-circle">${ICONS.arrowRight(15)}</span>
+                    </div>
+                  </div>
+                </button>`).join('')}
+            </div>
+          </section>
+        </div>`;
+      }
+
+      function renderThumbnailDesign() {
+        const feats = [
+          { label: 'Eye-Catching\nDesigns', icon: ICONS.spark(19), style: 'background:rgba(245,158,11,.15);color:#ffd026;border-color:rgba(251,191,36,.28)' },
+          { label: 'High\nQuality', icon: ICONS.shield(19), style: 'background:rgba(168,85,247,.18);color:#d8b4fe;border-color:rgba(192,132,252,.28)' },
+          { label: 'Fast\nDelivery', icon: ICONS.bell(18), style: 'background:rgba(234,179,8,.15);color:#fde047;border-color:rgba(250,204,21,.28)' },
+          { label: 'Unlimited\nRevisions', icon: ICONS.check(18), style: 'background:rgba(6,182,212,.15);color:#67e8f9;border-color:rgba(34,211,238,.28)' },
+        ];
+        const why = ['Modern & Creative Designs', '100% Satisfaction Guarantee', 'On-Time Delivery'];
+        return `
+        <div class="split-grid">
+          <div class="stack-20">
+            <section class="banner" aria-label="YouTube Thumbnail Design Banner">
+              ${monitorBannerSvg()}
+              <div class="banner-scrim"></div>
+              <div class="banner-copy narrow">
+                <div style="display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:#fff;">
+                  <span style="display:inline-flex;width:26px;height:18px;border-radius:5px;background:#FF0000;align-items:center;justify-content:center;">${ICONS.play(10, true)}</span>
+                  <span>YouTube</span>
+                </div>
+                <h2 class="banner-h2 service-h2" style="margin-top:8px;">Thumbnail<br/><span style="color:var(--gold)">Design</span></h2>
+                <p class="banner-sub">Attract More Views<br/>Grow Your Channel</p>
+              </div>
+            </section>
+            <section class="features-grid">
+              ${feats.map((f) => `<div class="card feature-tile"><span class="feature-icon" style="${f.style}">${f.icon}</span><span class="feature-label">${f.label}</span></div>`).join('')}
+            </section>
+          </div>
+          <section class="stack-12">
+            <h3 class="section-title">Our Thumbnail Design Packages</h3>
+            ${THUMB_PACKAGES.map((p) => {
+              const sel = ui.selectedPkg === p.id;
+              return `
+              <div class="${sel ? 'card-selected' : 'card'} pkg-card" role="radio" aria-checked="${sel}" tabindex="0" data-select-pkg="${p.id}">
+                ${p.popular ? `<span class="pkg-crown" title="Popular package" aria-label="Popular package">${ICONS.crown(15)}</span>` : ''}
+                <div class="pkg-left">
+                  <span class="pkg-icon">${p.icon === 'diamond' ? ICONS.diamond(22) : ICONS.image(22)}</span>
+                  <div>
+                    <h4 style="font-size:16px;font-weight:700;color:#fff;">${esc(p.name)}</h4>
+                    <p style="font-size:12.5px;color:var(--text-soft);margin-top:2px;">${esc(p.subtitle)}</p>
+                  </div>
+                </div>
+                <div class="pkg-right ${p.popular ? 'has-crown' : ''}">
+                  <span class="pkg-price tabular">${money(p.price)}</span>
+                  <button type="button" class="pkg-btn" data-order-pkg="${p.id}">Order Now</button>
+                </div>
+              </div>`;
+            }).join('')}
+            <div style="padding-top:10px;">
+              <h3 class="section-title" style="margin-bottom:12px;">Why Choose Us?</h3>
+              <ul class="check-list">
+                ${why.map((w) => `<li class="check-row"><span class="check-badge">${ICONS.check(12)}</span><span>${w}</span></li>`).join('')}
+              </ul>
+            </div>
+          </section>
+        </div>`;
+      }
+
+      function renderSocialMedia() {
+        const pillars = [
+          { label: 'Content\nCreation', icon: ICONS.image(19), style: 'background:rgba(168,85,247,.2);border-color:rgba(192,132,252,.5);color:#e9d5ff' },
+          { label: 'Video\nEditing', icon: ICONS.video(19), style: 'background:rgba(245,158,11,.2);border-color:rgba(251,191,36,.5);color:#fde68a' },
+          { label: 'Page\nManagement', icon: ICONS.grid(19), style: 'background:rgba(59,130,246,.2);border-color:rgba(96,165,250,.5);color:#bfdbfe' },
+          { label: 'Growth\nStrategy', icon: ICONS.trend(19), style: 'background:rgba(236,72,153,.2);border-color:rgba(244,114,182,.5);color:#fbcfe8' },
+        ];
+        return `
+        <div class="split-grid social-split">
+          <div class="stack-20">
+            <section class="banner" aria-label="Social Media Services Banner">
+              ${socialBannerSvg()}
+              <div class="banner-scrim"></div>
+              <div class="banner-copy narrow">
+                <h2 class="banner-h2 service-h2">Grow Your<br/><span style="color:var(--gold)">Social Media</span></h2>
+                <p class="banner-sub">More Followers<br/>More Engagement<br/>More Success</p>
+              </div>
+            </section>
+            <section class="pillars-grid">
+              ${pillars.map((p) => `<div class="pillar-item"><span class="pillar-circle" style="${p.style}">${p.icon}</span><span class="feature-label">${p.label}</span></div>`).join('')}
+            </section>
+          </div>
+          <section class="stack-10">
+            <h3 class="section-title" style="margin-bottom:2px;">Our Social Media Services</h3>
+            ${SOCIAL_SERVICES.map((s) => `
+              <button type="button" class="card service-row" data-order-service="${s.id}">
+                <div class="pkg-left">
+                  ${platformBadge(s.platform, 42)}
+                  <div style="min-width:0;">
+                    <h4 style="font-size:14.5px;font-weight:700;color:#fff;">${esc(s.title)}</h4>
+                    <p style="font-size:11.5px;color:var(--text-soft);margin-top:2px;">${esc(s.subtitle)}</p>
+                  </div>
+                </div>
+                <span style="color:var(--text-muted);flex-shrink:0;">${ICONS.chevRight(18)}</span>
+              </button>`).join('')}
+            <button type="button" class="gold-btn" style="width:100%;min-height:50px;margin-top:10px;font-size:15px;" data-order-plan="1">Get Started ${ICONS.arrowRight(16)}</button>
+          </section>
+        </div>`;
+      }
+
+      function renderGames() {
+        const g = ui.activeGame;
+        return `
+        <div class="split-grid social-split">
+          <div class="stack-12">
+            <div class="card" style="border-radius:20px;padding:16px;">
+              <h2 style="font-size:18px;font-weight:700;color:#fff;">5 Star Arcade</h2>
+              <p style="margin-top:4px;font-size:13px;color:var(--text-soft);">Play HTML5 games directly in your browser. Use Arrow keys, drag, or tap buttons.</p>
+            </div>
+            <div class="game-list">
+              ${[
+                { id: 'starRunner', title: 'Star Runner', desc: 'Catch golden stars & dodge meteors' },
+                { id: 'starBreaker', title: 'Star Breaker', desc: 'Clear neon blocks with the paddle' },
+              ].map((item) => `
+                <button type="button" class="${g === item.id ? 'card-selected' : 'card'}" style="border-radius:18px;padding:14px;text-align:left;" data-select-game="${item.id}">
+                  <div style="display:flex;align-items:center;justify-content:space-between;">
+                    <span class="quick-icon" style="width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#6D28D9,#3B0764);">${ICONS.gamepad(18)}</span>
+                    <span class="tabular" style="display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--gold);">${ICONS.trophy(14)} ${persisted.highScores[item.id]}</span>
+                  </div>
+                  <h3 style="margin-top:10px;font-size:15px;font-weight:700;color:#fff;">${item.title}</h3>
+                  <p style="margin-top:2px;font-size:12px;color:var(--text-soft);">${item.desc}</p>
+                </button>`).join('')}
+            </div>
+          </div>
+          <div class="card" style="border-radius:22px;padding:16px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:8px;flex-wrap:wrap;">
+              <div>
+                <h3 style="font-size:16px;font-weight:700;color:#fff;">${g === 'starRunner' ? 'Star Runner' : 'Star Breaker'}</h3>
+                <p class="tabular" style="font-size:12px;color:var(--text-muted);">Score: <strong id="hud-score" style="color:#fff">${ui.score}</strong> · Best: <strong id="hud-best" style="color:var(--gold)">${persisted.highScores[g]}</strong> · Lives: <strong id="hud-lives" style="color:#fda4af">${ui.lives}</strong></p>
+              </div>
+              ${ui.playing || ui.gameOver ? `<button type="button" class="gold-btn" style="min-height:38px;padding:0 16px;font-size:13px;" data-start-game="1">Restart</button>` : ''}
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="gameCanvas" data-testid="game-canvas"></canvas>
+              ${!ui.playing ? `
+                <div class="canvas-overlay">
+                  <h4 class="font-display" style="font-size:26px;font-weight:700;text-transform:uppercase;color:#fff;">${ui.gameOver ? 'Game Over' : g === 'starRunner' ? 'Star Runner' : 'Star Breaker'}</h4>
+                  <p class="tabular" style="font-size:13px;color:#e2e8f0;">${ui.gameOver ? `Final score: ${ui.score} · Best: ${persisted.highScores[g]}` : g === 'starRunner' ? 'Catch gold stars and dodge red meteors.' : 'Keep the ball alive and clear every brick.'}</p>
+                  <button type="button" class="gold-btn" style="min-height:44px;padding:0 24px;font-size:14px;margin-top:4px;" data-start-game="1">${ICONS.play(14, true)} ${ui.gameOver ? 'Play Again' : 'Start Game'}</button>
+                </div>` : ''}
+            </div>
+            <div class="touch-controls">
+              <button type="button" class="touch-btn" id="btn-left" aria-label="Move Left">${ICONS.arrowLeft(15)} Left</button>
+              <button type="button" class="touch-btn" id="btn-right" aria-label="Move Right">Right ${ICONS.arrowRight(15)}</button>
+            </div>
+          </div>
+        </div>`;
+      }
+
+      function renderVideos() {
+        const cats = ['All', 'Gaming', 'Tutorials', 'Shorts'];
+        const ytNotice = ui.ytError ? `<p role="alert" class="error-box">YouTube ভিডিও লোড হয়নি: ${esc(ui.ytError)}</p>` : '';
+        const list = ui.videoFilter === 'All' ? VIDEOS : VIDEOS.filter((v) => v.category === ui.videoFilter);
+        return `
+        <div class="stack-20">
+          ${ytNotice}
+          <div class="filter-pills">
+            ${cats.map((c) => `<button type="button" class="filter-btn ${ui.videoFilter === c ? 'active' : ''}" data-video-filter="${c}">${c}</button>`).join('')}
+          </div>
+          <div class="cards-grid-3">
+            ${list.map((v) => {
+              const liked = persisted.likedVideoIds.includes(v.id);
+              const saved = persisted.savedVideoIds.includes(v.id);
+              return `
+              <article class="card media-card">
+                <button type="button" class="video-poster" style="background:${v.bg}" data-open-video="${v.id}">
+                  <span class="play-btn-circle">${ICONS.play(20, true)}</span>
+                  <span class="duration-tag tabular">${esc(v.duration)}</span>
+                </button>
+                <div style="padding:14px;">
+                  <h3 style="font-size:15px;font-weight:700;color:#fff;line-height:1.35;">${esc(v.title)}</h3>
+                  <p style="margin-top:6px;font-size:12px;color:var(--text-muted);">${esc(v.channel)} · ${esc(v.views)} · ${esc(v.date)}</p>
+                  <div class="card-footer-actions">
+                    <button type="button" style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:${liked ? '#fda4af' : '#cbd5e1'}" data-toggle-like="${v.id}">${ICONS.heart(15, liked)} ${liked ? 'Liked' : 'Like'}</button>
+                    <button type="button" style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:${saved ? '#ffd026' : '#cbd5e1'}" data-toggle-save="${v.id}">${ICONS.bookmark(15, saved)} ${saved ? 'Saved' : 'Save'}</button>
+                  </div>
+                </div>
+              </article>`;
+            }).join('')}
+          </div>
+        </div>`;
+      }
+
+      function renderShop() {
+        const cats = ['All', 'Templates', 'Overlays', 'Packs', 'Merch'];
+        const list = ui.shopFilter === 'All' ? PRODUCTS : PRODUCTS.filter((p) => p.category === ui.shopFilter);
+        return `
+        <div class="stack-20">
+          <div class="filter-bar">
+            <div class="filter-pills">
+              ${cats.map((c) => `<button type="button" class="filter-btn ${ui.shopFilter === c ? 'active' : ''}" data-shop-filter="${c}">${c}</button>`).join('')}
+            </div>
+            <button type="button" class="gold-btn" style="min-height:40px;padding:0 18px;font-size:13px;" data-open-cart="1">${ICONS.cart(15)} Cart (${cartCount()})</button>
+          </div>
+          <div class="cards-grid-2">
+            ${list.map((p) => `
+              <article class="card media-card">
+                <div style="background:${p.bg};padding:18px;min-height:132px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;">
+                  <div>
+                    <p style="font-size:11px;font-weight:600;color:rgba(255,255,255,.82)">${esc(p.category)}</p>
+                    <h3 style="font-size:18px;font-weight:700;color:#fff;margin-top:2px;">${esc(p.name)}</h3>
+                  </div>
+                  <span style="width:42px;height:42px;border-radius:14px;background:rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0;">${ICONS.bag(20)}</span>
+                </div>
+                <div style="padding:16px;display:flex;flex-direction:column;flex:1;">
+                  <p style="font-size:13px;line-height:1.5;color:var(--text-soft);">${esc(p.description)}</p>
+                  <p style="margin-top:10px;font-size:12px;color:var(--text-muted);">${esc(p.includes)}</p>
+                  <div class="card-footer-actions" style="margin-top:auto;">
+                    <span class="tabular" style="font-size:22px;font-weight:700;color:#fff;">${money(p.price)} <span style="font-size:12px;color:var(--gold);margin-left:4px;">★ ${esc(p.rating)}</span></span>
+                    <button type="button" class="gold-btn" style="min-height:38px;padding:0 16px;font-size:13px;" data-add-cart="${p.id}">Add to Cart</button>
+                  </div>
+                </div>
+              </article>`).join('')}
+          </div>
+        </div>`;
+      }
+
+      function renderProfile() {
+        const u = persisted.user;
+        const best = Math.max(persisted.highScores.starRunner, persisted.highScores.starBreaker);
+        const syncMsg = ui.syncStatus === 'synced'
+          ? 'Real-time Firebase sync active'
+          : ui.syncStatus === 'syncing'
+            ? 'Syncing with Firebase...'
+            : ui.syncStatus === 'error'
+              ? 'Check Firebase Realtime Database rules'
+              : 'Sign in to sync orders & scores across devices';
+        return `
+        <div class="split-grid social-split">
+          <div class="stack-12">
+            <section class="card" style="border-radius:22px;padding:20px;">
+              <div style="display:flex;align-items:center;gap:14px;">
+                <div style="width:62px;height:62px;border-radius:18px;background:linear-gradient(135deg,#FFD026,#F59E0B);color:#0A0D17;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700;flex-shrink:0;">
+                  ${u ? esc(u.name[0].toUpperCase()) : ICONS.user(28)}
+                </div>
+                <div style="min-width:0;flex:1;">
+                  <h2 style="font-size:19px;font-weight:700;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${u ? esc(u.name) : 'Guest Creator'}</h2>
+                  <p style="font-size:13px;color:var(--text-soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${u ? esc(u.email) : 'Log in with your Firebase account'}</p>
+                  <p style="font-size:11.5px;font-weight:500;color:rgba(255,208,38,.92);margin-top:4px;">${syncMsg}</p>
+                </div>
+              </div>
+              <div style="margin-top:16px;">
+                ${u
+                  ? `<button type="button" style="width:100%;min-height:42px;border-radius:9999px;border:1px solid #2d385c;background:#151d36;color:#f1f5f9;font-size:13.5px;font-weight:600;" data-logout="1">Sign Out</button>`
+                  : `<button type="button" class="gold-btn" style="width:100%;min-height:44px;font-size:14px;" data-open-auth="login">Log In / Create Account</button>`}
+              </div>
+            </section>
+            <div class="stats-grid">
+              <div class="card stat-tile"><p style="font-size:12px;color:var(--text-muted)">Orders</p><p class="stat-val tabular">${persisted.orders.length}</p></div>
+              <div class="card stat-tile"><p style="font-size:12px;color:var(--text-muted)">Cart Items</p><p class="stat-val tabular">${cartCount()}</p></div>
+              <div class="card stat-tile"><p style="font-size:12px;color:var(--text-muted)">Best Score</p><p class="stat-val tabular">${best}</p></div>
+              <div class="card stat-tile"><p style="font-size:12px;color:var(--text-muted)">Saved Videos</p><p class="stat-val tabular">${persisted.savedVideoIds.length}</p></div>
+            </div>
+            <button type="button" class="card service-row" style="min-height:54px;" data-nav="thumbnail-design">
+              <span style="display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:#fff;"><span style="color:var(--gold)">${ICONS.crown(16)}</span>Thumbnail Design Packages</span>${ICONS.arrowRight(15)}
+            </button>
+            <button type="button" class="card service-row" style="min-height:54px;" data-nav="social-media">
+              <span style="display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:#fff;"><span style="color:#d8b4fe">${ICONS.crown(16)}</span>Social Media Services</span>${ICONS.arrowRight(15)}
+            </button>
+          </div>
+          <section class="stack-12">
+            <h3 class="section-title">Your Orders &amp; Requests (${persisted.orders.length})</h3>
+            ${persisted.orders.length === 0 ? `
+              <div class="card" style="border-radius:20px;padding:36px 20px;text-align:center;">
+                <p style="font-size:15px;font-weight:700;color:#fff;">No orders yet</p>
+                <p style="margin-top:6px;font-size:13px;color:var(--text-muted);">Order a YouTube thumbnail package, request social media management, or shop creator packs.</p>
+                <button type="button" class="gold-btn" style="min-height:42px;padding:0 22px;font-size:13px;margin-top:16px;" data-nav="thumbnail-design">Explore Packages</button>
+              </div>` : persisted.orders.map((o) => `
+              <div class="card" style="border-radius:18px;padding:16px;display:flex;justify-content:space-between;gap:12px;align-items:flex-start;">
+                <div style="min-width:0;">
+                  <h4 style="font-size:15px;font-weight:700;color:#fff;">${esc(o.title)}</h4>
+                  <p style="margin-top:3px;font-size:12.5px;color:var(--text-soft);">${esc(o.details)}</p>
+                  <p class="tabular" style="margin-top:6px;font-size:11.5px;color:var(--text-muted);">${esc(o.id)} · ${esc(o.createdAt)} · ${esc(o.status)}</p>
+                  <p style="margin-top:3px;font-size:11.5px;color:var(--text-muted);">${esc(o.contactName)} · ${esc(o.contactEmail)}</p>
+                  ${o.notes ? `<p style="margin-top:5px;font-size:12px;color:var(--text-soft);">Note: ${esc(o.notes)}</p>` : ''}
+                </div>
+                <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex-shrink:0;">
+                  <span class="tabular" style="font-size:18px;font-weight:700;color:var(--gold);">${money(o.amount)}</span>
+                  <button type="button" style="display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:0 10px;border-radius:8px;background:var(--danger-bg);border:1px solid var(--danger-border);color:var(--danger);font-size:12px;" data-remove-order="${esc(o.id)}">${ICONS.trash(13)} Remove</button>
+                </div>
+              </div>`).join('')}
+          </section>
+        </div>`;
+      }
+
+      /* ================= SHELL RENDER ================= */
+      function render() {
+        const root = document.getElementById('app');
+        if (ui.screen === 'splash') {
+          root.innerHTML = renderSplash();
+          bindEvents();
+          renderModal();
+          return;
+        }
+
+        const isHome = ui.screen === 'home';
+        const showBottomBar = ui.screen !== 'thumbnail-design' && ui.screen !== 'social-media';
+        const unread = persisted.notifications.filter((n) => !n.read).length;
+
+        const bodyHtml = ui.screen === 'home' ? renderHome()
+          : ui.screen === 'thumbnail-design' ? renderThumbnailDesign()
+          : ui.screen === 'social-media' ? renderSocialMedia()
+          : ui.screen === 'games' ? renderGames()
+          : ui.screen === 'videos' ? renderVideos()
+          : ui.screen === 'shop' ? renderShop()
+          : renderProfile();
+
+        const sideItems = [
+          { id: 'home', label: 'Home', icon: ICONS.home(18) },
+          { id: 'games', label: 'Games', icon: ICONS.gamepad(18) },
+          { id: 'videos', label: 'Videos', icon: ICONS.playSquare(18) },
+          { id: 'shop', label: 'Shop', icon: ICONS.bag(18), count: cartCount() },
+          { id: 'profile', label: 'Profile', icon: ICONS.user(18), count: persisted.orders.length },
+        ];
+        const tabItems = [
+          { id: 'home', label: 'Home', icon: (a) => ICONS.home(20, a) },
+          { id: 'games', label: 'Games', icon: () => ICONS.gamepad(20) },
+          { id: 'videos', label: 'Videos', icon: () => ICONS.playSquare(20) },
+          { id: 'shop', label: 'Shop', icon: () => ICONS.bag(20) },
+          { id: 'profile', label: 'Profile', icon: () => ICONS.user(20) },
+        ];
+
+        root.innerHTML = `
+        <div class="shell">
+          <aside class="sidebar">
+            <button type="button" class="sidebar-brand" data-nav="splash">
+              ${crownStarSvg(36)}
+              <div>
+                <span class="font-display" style="display:block;font-size:18px;font-weight:700;color:#fff;line-height:1;">JCBD 5 Star</span>
+                <span style="display:block;font-size:11px;color:var(--text-muted);margin-top:4px;">Play · Create · Grow</span>
+              </div>
+            </button>
+            <nav class="sidebar-nav" aria-label="Primary sidebar navigation">
+              ${sideItems.map((i) => `<button type="button" class="sidebar-btn ${ui.screen === i.id ? 'active' : ''}" data-nav="${i.id}"><span class="sidebar-btn-left">${i.icon}<span>${i.label}</span></span>${i.count > 0 ? `<span class="tabular" style="font-size:12px;color:var(--gold);font-weight:700">${i.count}</span>` : ''}</button>`).join('')}
+            </nav>
+            <div class="sidebar-divider">
+              <p class="sidebar-section-label">Creative Studio</p>
+              <div class="sidebar-nav">
+                <button type="button" class="sidebar-btn ${ui.screen === 'thumbnail-design' ? 'active' : ''}" data-nav="thumbnail-design"><span class="sidebar-btn-left">${ICONS.spark(17)}<span>Thumbnail Design</span></span></button>
+                <button type="button" class="sidebar-btn ${ui.screen === 'social-media' ? 'active' : ''}" data-nav="social-media"><span class="sidebar-btn-left">${ICONS.share(17)}<span>Social Media Services</span></span></button>
+              </div>
+            </div>
+            <div style="margin-top:auto;padding-top:16px;">
+              <button type="button" class="card" style="width:100%;border-radius:12px;padding:10px;font-size:12.5px;font-weight:600;color:var(--text-soft);" data-nav="splash">View Welcome Screen</button>
+            </div>
+          </aside>
+
+          <div class="main-column">
+            <header class="topbar">
+              <div class="topbar-inner">
+                ${isHome
+                  ? `<div class="topbar-brand"><span class="mobile-only">${crownStarSvg(32)}</span><h1 class="topbar-brand-title">JCBD 5 Star</h1></div>`
+                  : `<button type="button" class="icon-plain" style="margin-left:-8px;" aria-label="Go back" data-back="1">${ICONS.chevLeft(24)}</button><h1 class="topbar-title">${SCREEN_TITLES[ui.screen]}</h1>`}
+                <div class="topbar-actions">
+                  ${isHome
+                    ? `<button type="button" class="icon-circle" aria-label="Notifications" data-open-notifs="1">${ICONS.bell(18)}${unread > 0 ? '<span class="unread-dot"></span>' : ''}</button>
+                       <button type="button" class="icon-circle mobile-only" aria-label="Open menu" data-open-menu="1">${ICONS.menu(18)}</button>`
+                    : `<button type="button" class="icon-plain" style="margin-right:-8px;color:var(--gold);" aria-label="View orders and profile" data-nav="profile">${ICONS.crown(20)}</button>`}
+                </div>
+              </div>
+            </header>
+            <main class="content ${showBottomBar ? '' : 'no-bottom-bar'}">${bodyHtml}</main>
+          </div>
+        </div>
+        ${showBottomBar ? `
+          <nav class="bottom-nav" aria-label="Main navigation">
+            <div class="bottom-nav-inner">
+              ${tabItems.map((t) => {
+                const active = ui.screen === t.id;
+                return `<button type="button" class="tab-btn ${active ? 'active' : ''}" data-nav="${t.id}"><span class="tab-icon-wrap">${t.icon(active)}${t.id === 'shop' && cartCount() > 0 ? `<span class="cart-badge tabular">${cartCount()}</span>` : ''}</span><span class="tab-label">${t.label}</span></button>`;
+              }).join('')}
+            </div>
+          </nav>` : ''}`;
+
+        bindEvents();
+        if (ui.screen === 'games') initGameCanvas();
+        renderModal();
+      }
+
+      /* ================= MODALS ================= */
+      function renderModal() {
+        const root = document.getElementById('modal-root');
+        const m = ui.modal;
+        if (!m) { root.innerHTML = ''; return; }
+
+        let inner = '';
+        if (m.type === 'auth') {
+          const mode = m.mode || 'login';
+          const title = mode === 'forgot' ? 'Reset Password' : mode === 'signup' ? 'Create Account' : 'Log In to JCBD 5 Star';
+          inner = `
+          <div class="modal-head">
+            <div style="display:flex;align-items:center;gap:10px;">${crownStarSvg(32)}<h3 id="modal-title" style="font-size:19px;font-weight:700;color:#fff;">${title}</h3></div>
+            <button type="button" class="close-btn" aria-label="Close dialog" data-close-modal="1">${ICONS.x(18)}</button>
+          </div>
+          ${mode === 'forgot' && m.resetSent ? `
+            <div class="stack-12" style="text-align:center;padding:8px 0;">
+              <span style="width:56px;height:56px;border-radius:50%;background:rgba(16,185,129,.18);color:#6ee7b7;margin:0 auto;display:flex;align-items:center;justify-content:center;">${ICONS.mailCheck(28)}</span>
+              <h4 style="font-size:17px;font-weight:700;color:#fff;">Reset Link Sent!</h4>
+              <p style="font-size:13px;line-height:1.5;color:var(--text-soft);">We sent a password reset link to <strong style="color:#fff">${esc(m.sentEmail)}</strong>. Check your inbox or spam folder.</p>
+              <button type="button" class="gold-btn" style="width:100%;min-height:46px;font-size:14.5px;margin-top:4px;" data-auth-mode="login">Back to Log In</button>
+            </div>
+          ` : `
+            <form id="auth-form" class="stack-12" novalidate>
+              ${mode === 'forgot' ? `<p style="font-size:13px;line-height:1.5;color:var(--text-soft);">Enter your email address below and we will send you a link to reset your password.</p>` : ''}
+              ${mode === 'signup' ? `<div class="field"><label for="auth-name">Display Name</label><input id="auth-name" type="text" value="${esc(m.name || '')}" placeholder="Your name" autocomplete="name"/></div>` : ''}
+              <div class="field"><label for="auth-email">Email Address</label><input id="auth-email" type="email" value="${esc(m.email || '')}" placeholder="you@example.com" autocomplete="email"/></div>
+              ${mode !== 'forgot' ? `
+                <div class="field">
+                  <div class="field-label-row">
+                    <label for="auth-password">Password</label>
+                    ${mode === 'login' ? `<button type="button" style="font-size:12px;font-weight:600;color:var(--gold);" data-auth-mode="forgot">Forgot Password?</button>` : ''}
+                  </div>
+                  <input id="auth-password" type="password" placeholder="At least 6 characters" autocomplete="${mode === 'signup' ? 'new-password' : 'current-password'}"/>
+                </div>` : ''}
+              ${m.error ? `<p role="alert" class="error-box">${esc(m.error)}</p>` : ''}
+              <button type="submit" class="gold-btn" style="width:100%;min-height:48px;font-size:15px;" ${m.loading ? 'disabled' : ''}>
+                ${m.loading ? '<span class="spinner"></span>' : ''}${mode === 'forgot' ? 'Send Reset Link' : mode === 'signup' ? 'Sign Up' : 'Log In'}
+              </button>
+            </form>
+            <p style="margin-top:16px;text-align:center;font-size:13px;color:var(--text-soft);">
+              ${mode === 'forgot'
+                ? `Remembered your password? <button type="button" style="color:var(--gold);font-weight:700;" data-auth-mode="login">Back to Log In</button>`
+                : mode === 'login'
+                  ? `Don't have an account? <button type="button" style="color:var(--gold);font-weight:700;" data-auth-mode="signup">Sign Up</button>`
+                  : `Already have an account? <button type="button" style="color:var(--gold);font-weight:700;" data-auth-mode="login">Log In</button>`}
+            </p>`}`;
+        } else if (m.type === 'order') {
+          const t = m.target;
+          inner = `
+          <div class="modal-head">
+            <div>
+              <p style="font-size:11.5px;font-weight:600;color:var(--gold);">${t.category === 'thumbnail' ? 'Thumbnail Design Order' : 'Social Media Request'}</p>
+              <h3 id="modal-title" style="font-size:19px;font-weight:700;color:#fff;margin-top:2px;">${esc(t.title)}</h3>
+              <p style="font-size:13px;color:var(--text-soft);margin-top:2px;">${esc(t.details)}</p>
+            </div>
+            <button type="button" class="close-btn" aria-label="Close order dialog" data-close-modal="1">${ICONS.x(18)}</button>
+          </div>
+          ${t.deliverables ? `<div style="border-radius:16px;border:1px solid #232e4d;background:#0b1020;padding:12px 14px;margin-bottom:14px;"><ul class="check-list">${t.deliverables.map((d) => `<li class="check-row" style="font-size:12.5px;"><span class="check-badge" style="width:17px;height:17px;">${ICONS.check(10)}</span><span>${esc(d)}</span></li>`).join('')}</ul></div>` : ''}
+          <form id="order-form" class="stack-12" novalidate>
+            <div class="field"><label for="ord-name">Name or Channel Handle</label><input id="ord-name" type="text" value="${esc(persisted.user?.name || '')}" placeholder="e.g. JCBD Gaming"/></div>
+            <div class="field"><label for="ord-email">Email Address</label><input id="ord-email" type="email" value="${esc(persisted.user?.email || '')}" placeholder="you@example.com"/></div>
+            <div class="field"><label for="ord-notes">Project Notes (Optional)</label><textarea id="ord-notes" rows="3" placeholder="Video topic, style references, or goals..."></textarea></div>
+            ${m.error ? `<p role="alert" class="error-box">${esc(m.error)}</p>` : ''}
+            <div style="display:flex;align-items:center;justify-content:space-between;padding-top:12px;border-top:1px solid var(--border);">
+              <div><p style="font-size:11px;color:var(--text-muted);">${esc(t.turnaround || 'Fast Delivery')}</p><p class="tabular" style="font-size:22px;font-weight:700;color:var(--gold);">${money(t.amount)}</p></div>
+              <button type="submit" class="gold-btn" style="min-height:46px;padding:0 22px;font-size:14px;">Confirm Order ${ICONS.arrowRight(15)}</button>
+            </div>
+          </form>`;
+        } else if (m.type === 'notifs') {
+          inner = `
+          <div class="modal-head">
+            <div style="display:flex;align-items:center;gap:8px;"><span style="color:var(--gold)">${ICONS.bell(20)}</span><h3 id="modal-title" style="font-size:18px;font-weight:700;color:#fff;">Notifications</h3></div>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <button type="button" style="font-size:12px;font-weight:600;color:var(--gold);" data-mark-all-read="1">Mark all read</button>
+              <button type="button" class="close-btn" aria-label="Close notifications" data-close-modal="1">${ICONS.x(18)}</button>
+            </div>
+          </div>
+          <div class="stack-10">
+            ${persisted.notifications.map((n) => `
+              <button type="button" style="display:flex;gap:12px;text-align:left;padding:13px;border-radius:16px;border:1px solid ${n.read ? '#1e2742' : 'rgba(255,208,38,.4)'};background:${n.read ? '#0b1020' : '#171e36'};" data-read-notif="${esc(n.id)}">
+                <span style="margin-top:6px;width:8px;height:8px;border-radius:50%;flex-shrink:0;background:${n.read ? '#475569' : '#ffd026'}"></span>
+                <div><p style="font-size:14px;font-weight:700;color:#fff;">${esc(n.title)}</p><p style="font-size:12.5px;color:var(--text-soft);margin-top:2px;">${esc(n.message)}</p><p style="font-size:11px;color:var(--text-dim);margin-top:4px;">${esc(n.time)}</p></div>
+              </button>`).join('')}
+          </div>`;
+        } else if (m.type === 'menu') {
+          const links = [
+            { id: 'thumbnail-design', label: 'Thumbnail Design', desc: 'YouTube packages from $5', icon: ICONS.spark(19) },
+            { id: 'social-media', label: 'Social Media Services', desc: 'YouTube, Facebook, TikTok & IG', icon: ICONS.share(18) },
+            { id: 'games', label: '5 Star Arcade', desc: 'Play Star Runner & Star Breaker', icon: ICONS.gamepad(19) },
+            { id: 'videos', label: 'Videos', desc: 'Tutorials, gaming & shorts', icon: ICONS.playSquare(19) },
+            { id: 'shop', label: 'Shop', desc: 'Templates, overlays & merch', icon: ICONS.bag(19) },
+            { id: 'profile', label: 'Profile & Orders', desc: 'Track requests and account', icon: ICONS.user(19) },
+          ];
+          inner = `
+          <div class="modal-head">
+            <div style="display:flex;align-items:center;gap:10px;">${crownStarSvg(30)}<h3 id="modal-title" style="font-size:18px;font-weight:700;color:#fff;">Explore JCBD 5 Star</h3></div>
+            <button type="button" class="close-btn" aria-label="Close menu" data-close-modal="1">${ICONS.x(18)}</button>
+          </div>
+          <div class="stack-10">
+            ${links.map((l) => `<button type="button" style="display:flex;align-items:center;justify-content:space-between;padding:11px 14px;border-radius:15px;border:1px solid #232e4d;background:#0b1020;text-align:left;" data-menu-nav="${l.id}"><span style="display:flex;align-items:center;gap:12px;"><span style="width:40px;height:40px;border-radius:12px;background:rgba(124,58,237,.2);color:var(--gold);display:flex;align-items:center;justify-content:center;">${l.icon}</span><span><strong style="display:block;font-size:14.5px;color:#fff;">${l.label}</strong><span style="font-size:12px;color:var(--text-muted);">${l.desc}</span></span></span>${ICONS.arrowRight(15)}</button>`).join('')}
+          </div>
+          <button type="button" style="width:100%;margin-top:14px;padding:11px;border-radius:12px;border:1px solid #232e4d;color:var(--text-soft);font-size:13px;font-weight:600;" data-menu-nav="splash">Back to Welcome Screen</button>`;
+        } else if (m.type === 'channel') {
+          const c = m.channel;
+          inner = `
+          <div style="text-align:center;">
+            <div style="display:flex;justify-content:flex-end;"><button type="button" class="close-btn" aria-label="Close channel info" data-close-modal="1">${ICONS.x(18)}</button></div>
+            <div style="display:flex;justify-content:center;margin-top:-10px;">${platformBadge(c.id, 62)}</div>
+            <h3 id="modal-title" style="margin-top:12px;font-size:20px;font-weight:700;color:#fff;">JCBD 5 Star on ${esc(c.name)}</h3>
+            <p style="margin-top:4px;font-size:13px;font-weight:600;color:var(--gold);">${esc(c.followers)}</p>
+            <p style="margin-top:10px;font-size:13.5px;line-height:1.5;color:var(--text-soft);">${esc(c.description)}</p>
+            <div class="stack-10" style="margin-top:20px;">
+              <button type="button" class="gold-btn" style="width:100%;min-height:46px;font-size:14px;" data-menu-nav="videos">Browse ${esc(c.name)} Content</button>
+              <button type="button" style="width:100%;min-height:44px;border-radius:9999px;border:1px solid #2a3558;background:#141c33;color:#fff;font-size:13.5px;font-weight:600;" data-menu-nav="social-media">Grow Your ${esc(c.name)}</button>
+            </div>
+          </div>`;
+        } else if (m.type === 'cart') {
+          inner = `
+          <div class="modal-head">
+            <h3 id="modal-title" style="font-size:18px;font-weight:700;color:#fff;">Your Cart (${cartCount()})</h3>
+            <button type="button" class="close-btn" aria-label="Close cart" data-close-modal="1">${ICONS.x(18)}</button>
+          </div>
+          ${persisted.cart.length === 0 ? `<p style="padding:28px 0;text-align:center;font-size:14px;color:var(--text-muted);">Your cart is empty.</p>` : `
+            <form id="cart-form" class="stack-12" novalidate>
+              ${persisted.cart.map((it) => `
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid #232e4d;background:#0b1020;border-radius:14px;padding:12px;">
+                  <div style="min-width:0;"><p style="font-size:14px;font-weight:600;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(it.name)}</p><p class="tabular" style="font-size:12px;color:var(--text-muted);">${money(it.price)} each</p></div>
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <button type="button" style="width:30px;height:30px;border-radius:8px;background:#1c2540;color:#fff;font-weight:700;" data-qty-id="${esc(it.productId)}" data-qty-delta="-1">−</button>
+                    <span class="tabular" style="width:18px;text-align:center;font-weight:700;color:#fff;">${it.quantity}</span>
+                    <button type="button" style="width:30px;height:30px;border-radius:8px;background:#1c2540;color:#fff;font-weight:700;" data-qty-id="${esc(it.productId)}" data-qty-delta="1">+</button>
+                  </div>
+                </div>`).join('')}
+              <div style="display:flex;justify-content:space-between;padding-top:10px;border-top:1px solid var(--border);"><span style="color:var(--text-soft);">Total</span><span class="tabular" style="font-size:22px;font-weight:700;color:var(--gold);">${money(cartSubtotal())}</span></div>
+              <div class="field"><label for="c-name">Full Name</label><input id="c-name" type="text" value="${esc(persisted.user?.name || '')}" placeholder="Your name"/></div>
+              <div class="field"><label for="c-email">Email Address</label><input id="c-email" type="email" value="${esc(persisted.user?.email || '')}" placeholder="you@example.com"/></div>
+              ${m.error ? `<p role="alert" class="error-box">${esc(m.error)}</p>` : ''}
+              <button type="submit" class="gold-btn" style="width:100%;min-height:48px;font-size:15px;">Place Order · ${money(cartSubtotal())}</button>
+            </form>`}`;
+        } else if (m.type === 'video') {
+          const v = m.video;
+          const closeBtn = `<button type="button" class="close-btn" style="position:absolute;top:10px;right:10px;background:rgba(0,0,0,.6);" aria-label="Close video" data-close-modal="1">${ICONS.x(18)}</button>`;
+          const player = v.youtubeId
+            ? `<div style="display:flex;justify-content:flex-end;margin-bottom:8px;"><button type="button" class="close-btn" aria-label="Close video" data-close-modal="1">${ICONS.x(18)}</button></div>
+          <iframe src="https://www.youtube.com/embed/${encodeURIComponent(v.youtubeId)}?autoplay=1&playsinline=1" title="${esc(v.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:16px;margin-bottom:8px;"></iframe>
+          <a href="https://www.youtube.com/watch?v=${encodeURIComponent(v.youtubeId)}" target="_blank" rel="noopener" style="display:inline-block;margin-bottom:12px;font-size:13px;color:var(--gold);">Watch on YouTube</a>`
+            : `<div style="position:relative;border-radius:16px;overflow:hidden;aspect-ratio:16/9;background:${v.bg};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;margin-bottom:14px;">
+            <span class="play-btn-circle" style="background:var(--gold);">${ICONS.play(22, true)}</span>
+            <p style="font-size:12.5px;font-weight:600;color:#fff;">${esc(v.channel)} · ${esc(v.duration)}</p>
+            ${closeBtn}
+          </div>`;
+          inner = `
+          ${player}
+          <h3 id="modal-title" style="font-size:18px;font-weight:700;color:#fff;">${esc(v.title)}</h3>
+          <p style="margin-top:8px;font-size:13.5px;line-height:1.5;color:var(--text-soft);">${esc(v.description)}</p>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:16px;">
+            <span style="font-size:12px;color:var(--text-muted);">${esc(v.views)} · ${esc(v.date)}</span>
+            <button type="button" class="gold-btn" style="min-height:38px;padding:0 20px;font-size:13px;" data-close-modal="1">Done</button>
+          </div>`;
+        }
+
+        root.innerHTML = `<div class="modal-backdrop anim-fade" data-close-backdrop="1" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="card modal-panel anim-sheet">${inner}</div></div>`;
+        bindModalEvents();
+      }
+
+      function renderToast() {
+        document.getElementById('toast-root').innerHTML = ui.toast
+          ? `<div class="toast anim-fade" role="status" aria-live="polite"><span style="color:var(--gold)">${ICONS.check(15)}</span><span>${esc(ui.toast)}</span></div>`
+          : '';
+      }
+
+      /* ================= EVENT BINDING ================= */
+      function bindEvents() {
+        document.querySelectorAll('[data-nav]').forEach((el) => { el.onclick = () => navigate(el.dataset.nav); });
+        document.querySelectorAll('[data-back]').forEach((el) => { el.onclick = goBack; });
+        document.querySelectorAll('[data-open-auth]').forEach((el) => { el.onclick = () => { ui.modal = { type: 'auth', mode: el.dataset.openAuth || 'login' }; renderModal(); }; });
+        document.querySelectorAll('[data-open-notifs]').forEach((el) => { el.onclick = () => { ui.modal = { type: 'notifs' }; renderModal(); }; });
+        document.querySelectorAll('[data-open-menu]').forEach((el) => { el.onclick = () => { ui.modal = { type: 'menu' }; renderModal(); }; });
+        document.querySelectorAll('[data-open-channel]').forEach((el) => {
+          el.onclick = () => {
+            const ch = CHANNELS.find((x) => x.id === el.dataset.openChannel);
+            if (ch) { ui.modal = { type: 'channel', channel: ch }; renderModal(); }
+          };
+        });
+        document.querySelectorAll('[data-select-pkg]').forEach((el) => {
+          el.onclick = () => { ui.selectedPkg = el.dataset.selectPkg; render(); };
+        });
+        document.querySelectorAll('[data-order-pkg]').forEach((el) => {
+          el.onclick = (e) => {
+            e.stopPropagation();
+            const p = THUMB_PACKAGES.find((x) => x.id === el.dataset.orderPkg);
+            if (p) {
+              ui.selectedPkg = p.id;
+              ui.modal = { type: 'order', target: { category: 'thumbnail', title: `${p.name} Thumbnail Package`, details: p.subtitle, amount: p.price, deliverables: p.features, turnaround: `Delivery in ${p.delivery}` } };
+              renderModal();
+            }
+          };
+        });
+        document.querySelectorAll('[data-order-service]').forEach((el) => {
+          el.onclick = () => {
+            const s = SOCIAL_SERVICES.find((x) => x.id === el.dataset.orderService);
+            if (s) {
+              ui.modal = { type: 'order', target: { category: 'social', title: s.title, details: s.subtitle, amount: s.price, deliverables: s.deliverables, turnaround: s.turnaround } };
+              renderModal();
+            }
+          };
+        });
+        document.querySelectorAll('[data-order-plan]').forEach((el) => {
+          el.onclick = () => {
+            ui.modal = { type: 'order', target: { category: 'social', title: 'Custom Social Media Growth Plan', details: 'YouTube, Facebook, TikTok & Instagram strategy', amount: 39, deliverables: ['Tailored 30-day content roadmap', 'Thumbnail & short-form creative direction', 'Audience growth & engagement review'], turnaround: 'Consultation within 24h' } };
+            renderModal();
+          };
+        });
+        document.querySelectorAll('[data-select-game]').forEach((el) => {
+          el.onclick = () => { stopGameLoop(); ui.activeGame = el.dataset.selectGame; ui.score = 0; ui.lives = 3; ui.gameOver = false; render(); };
+        });
+        document.querySelectorAll('[data-start-game]').forEach((el) => {
+          el.onclick = () => { stopGameLoop(); ui.score = 0; ui.lives = 3; ui.gameOver = false; ui.playing = true; pointerX = null; render(); };
+        });
+        const btnL = document.getElementById('btn-left');
+        const btnR = document.getElementById('btn-right');
+        if (btnL) {
+          btnL.onpointerdown = () => { pointerX = null; inputLeft = true; };
+          btnL.onpointerup = btnL.onpointerleave = () => { inputLeft = false; };
+        }
+        if (btnR) {
+          btnR.onpointerdown = () => { pointerX = null; inputRight = true; };
+          btnR.onpointerup = btnR.onpointerleave = () => { inputRight = false; };
+        }
+        document.querySelectorAll('[data-video-filter]').forEach((el) => { el.onclick = () => { ui.videoFilter = el.dataset.videoFilter; render(); }; });
+        document.querySelectorAll('[data-open-video]').forEach((el) => {
+          el.onclick = () => { const v = VIDEOS.find((x) => x.id === el.dataset.openVideo); if (v) { ui.modal = { type: 'video', video: v }; renderModal(); } };
+        });
+        document.querySelectorAll('[data-toggle-like]').forEach((el) => {
+          el.onclick = () => {
+            const id = el.dataset.toggleLike;
+            persisted.likedVideoIds = persisted.likedVideoIds.includes(id) ? persisted.likedVideoIds.filter((x) => x !== id) : [...persisted.likedVideoIds, id];
+            syncSection('likedVideoIds', persisted.likedVideoIds); render();
+          };
+        });
+        document.querySelectorAll('[data-toggle-save]').forEach((el) => {
+          el.onclick = () => {
+            const id = el.dataset.toggleSave;
+            persisted.savedVideoIds = persisted.savedVideoIds.includes(id) ? persisted.savedVideoIds.filter((x) => x !== id) : [...persisted.savedVideoIds, id];
+            syncSection('savedVideoIds', persisted.savedVideoIds); render();
+          };
+        });
+        document.querySelectorAll('[data-shop-filter]').forEach((el) => { el.onclick = () => { ui.shopFilter = el.dataset.shopFilter; render(); }; });
+        document.querySelectorAll('[data-open-cart]').forEach((el) => { el.onclick = () => { ui.modal = { type: 'cart' }; renderModal(); }; });
+        document.querySelectorAll('[data-add-cart]').forEach((el) => {
+          el.onclick = () => {
+            const p = PRODUCTS.find((x) => x.id === el.dataset.addCart);
+            if (!p) return;
+            const ex = persisted.cart.find((c) => c.productId === p.id);
+            if (ex) ex.quantity += 1;
+            else persisted.cart.push({ productId: p.id, name: p.name, price: p.price, quantity: 1 });
+            syncSection('cart', persisted.cart);
+            showToast(`Added ${p.name} to cart`);
+            render();
+          };
+        });
+        document.querySelectorAll('[data-remove-order]').forEach((el) => {
+          el.onclick = () => {
+            const id = el.dataset.removeOrder;
+            persisted.orders = persisted.orders.filter((o) => o.id !== id);
+            saveLocal();
+            if (fbDb && persisted.user?.id) remove(ref(fbDb, `users/${persisted.user.id}/orders/${id}`)).catch(() => {});
+            showToast('Order removed'); render();
+          };
+        });
+        document.querySelectorAll('[data-logout]').forEach((el) => {
+          el.onclick = async () => {
+            if (fbAuth) await signOut(fbAuth).catch(() => {});
+            persisted.user = null; ui.syncStatus = 'local';
+            showToast('Signed out'); render();
+          };
+        });
+      }
+
+      function bindModalEvents() {
+        const root = document.getElementById('modal-root');
+        const close = () => { ui.modal = null; renderModal(); };
+        root.querySelectorAll('[data-close-modal]').forEach((el) => { el.onclick = close; });
+        root.querySelectorAll('[data-close-backdrop]').forEach((el) => {
+          el.onclick = (e) => { if (e.target === el) close(); };
+        });
+        root.querySelectorAll('[data-menu-nav]').forEach((el) => {
+          el.onclick = () => { ui.modal = null; navigate(el.dataset.menuNav); };
+        });
+        root.querySelectorAll('[data-auth-mode]').forEach((el) => {
+          el.onclick = () => {
+            const emailVal = document.getElementById('auth-email')?.value || '';
+            ui.modal = { type: 'auth', mode: el.dataset.authMode, email: emailVal };
+            renderModal();
+          };
+        });
+        root.querySelectorAll('[data-mark-all-read]').forEach((el) => {
+          el.onclick = () => {
+            persisted.notifications = persisted.notifications.map((n) => ({ ...n, read: true }));
+            syncSection('notifications', persisted.notifications); render();
+          };
+        });
+        root.querySelectorAll('[data-read-notif]').forEach((el) => {
+          el.onclick = () => {
+            const n = persisted.notifications.find((x) => x.id === el.dataset.readNotif);
+            if (n) {
+              n.read = true; syncSection('notifications', persisted.notifications);
+              ui.modal = null; navigate(n.target || 'home');
+            }
+          };
+        });
+        root.querySelectorAll('[data-qty-id]').forEach((el) => {
+          el.onclick = () => {
+            const id = el.dataset.qtyId, delta = Number(el.dataset.qtyDelta);
+            persisted.cart = persisted.cart.map((i) => i.productId === id ? { ...i, quantity: i.quantity + delta } : i).filter((i) => i.quantity > 0);
+            syncSection('cart', persisted.cart); render();
+          };
+        });
+
+        const authForm = document.getElementById('auth-form');
+        if (authForm) {
+          authForm.onsubmit = async (e) => {
+            e.preventDefault();
+            const mode = ui.modal.mode || 'login';
+            const name = document.getElementById('auth-name')?.value?.trim() || '';
+            const email = document.getElementById('auth-email')?.value?.trim() || '';
+            const password = document.getElementById('auth-password')?.value || '';
+            if (!validEmail(email)) { ui.modal = { ...ui.modal, name, email, error: 'Please enter a valid email address.' }; renderModal(); return; }
+            if (mode === 'signup' && name.length < 2) { ui.modal = { ...ui.modal, name, email, error: 'Please enter your display name.' }; renderModal(); return; }
+            if (mode !== 'forgot' && password.length < 6) { ui.modal = { ...ui.modal, name, email, error: 'Password must be at least 6 characters.' }; renderModal(); return; }
+            if (!fbAuth) { ui.modal = { ...ui.modal, name, email, error: 'Firebase failed to load. Check internet connection.' }; renderModal(); return; }
+
+            ui.modal = { ...ui.modal, name, email, error: '', loading: true }; renderModal();
+            try {
+              if (mode === 'forgot') {
+                await sendPasswordResetEmail(fbAuth, email);
+                ui.modal = { type: 'auth', mode: 'forgot', resetSent: true, sentEmail: email };
+                renderModal();
+                return;
+              }
+              if (mode === 'signup') {
+                const cred = await createUserWithEmailAndPassword(fbAuth, email, password);
+                await updateProfile(cred.user, { displayName: name });
+                if (fbDb) await set(ref(fbDb, `users/${cred.user.uid}/profile`), { name, email, createdAt: Date.now() }).catch(() => {});
+                showToast(`Welcome, ${name}!`);
+              } else {
+                const cred = await signInWithEmailAndPassword(fbAuth, email, password);
+                if (fbDb) await set(ref(fbDb, `users/${cred.user.uid}/lastLoginAt`), Date.now()).catch(() => {});
+                showToast('Logged in successfully!');
+              }
+              ui.modal = null;
+              if (ui.screen === 'splash') navigate('home');
+              else render();
+            } catch (err) {
+              ui.modal = { ...ui.modal, loading: false, error: mapFbError(err) };
+              renderModal();
+            }
+          };
+        }
+
+        const orderForm = document.getElementById('order-form');
+        if (orderForm) {
+          orderForm.onsubmit = (e) => {
+            e.preventDefault();
+            const contactName = document.getElementById('ord-name').value.trim();
+            const contactEmail = document.getElementById('ord-email').value.trim();
+            const notes = document.getElementById('ord-notes').value.trim();
+            if (contactName.length < 2) { ui.modal.error = 'Please enter your name or channel name.'; renderModal(); return; }
+            if (!validEmail(contactEmail)) { ui.modal.error = 'Please enter a valid email address.'; renderModal(); return; }
+            const t = ui.modal.target;
+            const order = {
+              id: `ORD-${Date.now().toString(36).toUpperCase()}`,
+              category: t.category, title: t.title, details: t.details, amount: t.amount,
+              status: 'Pending Review', createdAt: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+              createdAtMs: Date.now(), contactName, contactEmail, ...(notes ? { notes } : {}),
+            };
+            persisted.orders.unshift(order);
+            persisted.notifications.unshift({ id: `notif-${Date.now()}`, title: 'Order Submitted', message: `${order.title} (${order.id}) is Pending Review.`, time: 'Just now', read: false, target: 'profile' });
+            saveLocal();
+            if (fbDb && persisted.user?.id) {
+              set(ref(fbDb, `users/${persisted.user.id}/orders/${order.id}`), order).catch(() => {});
+              set(ref(fbDb, `users/${persisted.user.id}/notifications`), persisted.notifications).catch(() => {});
+            }
+            ui.modal = null;
+            showToast(`Order ${order.id} submitted!`);
+            render();
+          };
+        }
+
+        const cartForm = document.getElementById('cart-form');
+        if (cartForm) {
+          cartForm.onsubmit = (e) => {
+            e.preventDefault();
+            const contactName = document.getElementById('c-name').value.trim();
+            const contactEmail = document.getElementById('c-email').value.trim();
+            if (contactName.length < 2) { ui.modal.error = 'Please enter your full name.'; renderModal(); return; }
+            if (!validEmail(contactEmail)) { ui.modal.error = 'Please enter a valid email address.'; renderModal(); return; }
+            const order = {
+              id: `ORD-${Date.now().toString(36).toUpperCase()}`,
+              category: 'shop', title: 'Shop Order',
+              details: persisted.cart.map((i) => `${i.quantity}× ${i.name}`).join(', '),
+              amount: cartSubtotal(), status: 'Pending Review',
+              createdAt: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+              createdAtMs: Date.now(), contactName, contactEmail,
+            };
+            persisted.orders.unshift(order);
+            persisted.cart = [];
+            saveLocal();
+            if (fbDb && persisted.user?.id) {
+              set(ref(fbDb, `users/${persisted.user.id}/orders/${order.id}`), order).catch(() => {});
+              set(ref(fbDb, `users/${persisted.user.id}/cart`), []).catch(() => {});
+            }
+            ui.modal = null;
+            showToast('Shop order placed successfully!');
+            render();
+          };
+        }
+      }
+
+      render();
+      initFirebase().catch((err) => console.warn('Firebase:', err.message));
+      loadYouTubeVideos().catch((err) => { ui.ytError = err.message; if (ui.screen === 'videos') render(); });
+    </script>
+  </body>
+</html>
